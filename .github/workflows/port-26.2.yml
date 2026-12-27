@@ -342,10 +342,14 @@ jobs:
           }
           """))
 
-          # The 26.2 Gui hotbar extraction method was renamed from renderItemHotbar to renderHotbar.
+          # 26.2 moved the in-game HUD onto net.minecraft.client.gui.Hud.
+          # Its hotbar extraction hook is extractItemHotbar, and the frame hook is extractRenderState.
           announcement_path = mixin_dir / "AnnouncementHudMixin.java"
           announcement = announcement_path.read_text()
-          announcement = announcement.replace('method = "renderItemHotbar"', 'method = "renderHotbar"')
+          announcement = announcement.replace("import net.minecraft.client.gui.Gui;", "import net.minecraft.client.gui.Hud;")
+          announcement = announcement.replace("@Mixin(Gui.class)", "@Mixin(Hud.class)")
+          announcement = announcement.replace('method = "renderHotbar"', 'method = "extractItemHotbar"')
+          announcement = announcement.replace('method = "render"', 'method = "extractRenderState"')
           announcement_path.write_text(announcement)
 
           renderer_path = root / "src/main/java/dev/codex/middleclickpearl/remaster/RemasterRenderer.java"
