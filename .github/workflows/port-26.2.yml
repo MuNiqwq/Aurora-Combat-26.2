@@ -79,6 +79,14 @@ jobs:
                   code = code.replace('new com.mojang.blaze3d.pipeline.TextureTarget("Aurora studio",width,height,true)', 'new com.mojang.blaze3d.pipeline.TextureTarget("Aurora studio",width,height,true,GpuFormat.RGBA8_UNORM)')
                   code = code.replace('new TextureTarget("Aurora glass", w, h, false)', 'new TextureTarget("Aurora glass", w, h, false, GpuFormat.RGBA8_UNORM)')
                   code = code.replace("preview.getColorTexture(),0xff081323,", "preview.getColorTexture(),new org.joml.Vector4f(8f/255f,19f/255f,35f/255f,1f),")
+              seen_imports = set()
+              cleaned = []
+              for line in code.splitlines():
+                  if line.startswith("import "):
+                      if line in seen_imports: continue
+                      seen_imports.add(line)
+                  cleaned.append(line)
+              code = "\n".join(cleaned) + "\n"
               source.write_text(code)
           props = root / "gradle.properties"
           p = props.read_text()
