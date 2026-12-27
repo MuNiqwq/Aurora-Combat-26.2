@@ -348,6 +348,7 @@ jobs:
           announcement = announcement_path.read_text()
           announcement = announcement.replace("import net.minecraft.client.gui.Gui;", "import net.minecraft.client.gui.Hud;")
           announcement = announcement.replace("@Mixin(Gui.class)", "@Mixin(Hud.class)")
+          announcement = announcement.replace('method = "renderItemHotbar"', 'method = "extractItemHotbar"')
           announcement = announcement.replace('method = "renderHotbar"', 'method = "extractItemHotbar"')
           announcement = announcement.replace('method = "render"', 'method = "extractRenderState"')
           announcement_path.write_text(announcement)
