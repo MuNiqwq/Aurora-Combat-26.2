@@ -1,4 +1,3 @@
-\
 package dev.codex.middleclickpearl.mixin;
 
 import com.mojang.blaze3d.buffers.GpuBufferSlice;
