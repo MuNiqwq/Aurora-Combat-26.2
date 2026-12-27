@@ -1,0 +1,27 @@
+{
+  "required": true,
+  "package": "dev.codex.middleclickpearl.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "BladeSoundMixin",
+    "BladeSkinMixin",
+    "MouseMixin",
+    "ClientPlayerInteractionManagerInvoker",
+    "KeyboardMixin",
+    "ClientTickMixin",
+    "MovementInputMixin",
+    "RemasterRenderMixin",
+    "AttackTrackingMixin",
+    "NetworkTrackingMixin",
+    "CorpseRenderMixin",
+    "MenuEntryMixin",
+    "VisualPoseMixin",
+    "PoseStateMixin",
+    "CosmeticLivingMixin",
+    "CosmeticTickMixin",
+    "AnnouncementHudMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

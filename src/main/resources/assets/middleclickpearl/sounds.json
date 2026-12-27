@@ -1,0 +1,362 @@
+{
+  "announce_aac5b6462575": {
+    "subtitle": "subtitle.middleclickpearl.announce_aac5b6462575",
+    "sounds": [
+      {
+        "name": "middleclickpearl:announcements/announce_aac5b6462575"
+      }
+    ]
+  },
+  "announce_119a1643dc6d": {
+    "subtitle": "subtitle.middleclickpearl.announce_119a1643dc6d",
+    "sounds": [
+      {
+        "name": "middleclickpearl:announcements/announce_119a1643dc6d"
+      }
+    ]
+  },
+  "announce_f5072a709098": {
+    "subtitle": "subtitle.middleclickpearl.announce_f5072a709098",
+    "sounds": [
+      {
+        "name": "middleclickpearl:announcements/announce_f5072a709098"
+      }
+    ]
+  },
+  "announce_2f31a52ebe74": {
+    "subtitle": "subtitle.middleclickpearl.announce_2f31a52ebe74",
+    "sounds": [
+      {
+        "name": "middleclickpearl:announcements/announce_2f31a52ebe74"
+      }
+    ]
+  },
+  "announce_28549d4dee0d": {
+    "subtitle": "subtitle.middleclickpearl.announce_28549d4dee0d",
+    "sounds": [
+      {
+        "name": "middleclickpearl:announcements/announce_28549d4dee0d"
+      }
+    ]
+  },
+  "announce_2620fc30a112": {
+    "subtitle": "subtitle.middleclickpearl.announce_2620fc30a112",
+    "sounds": [
+      {
+        "name": "middleclickpearl:announcements/announce_2620fc30a112"
+      }
+    ]
+  },
+  "announce_a8f5bf3eafd3": {
+    "subtitle": "subtitle.middleclickpearl.announce_a8f5bf3eafd3",
+    "sounds": [
+      {
+        "name": "middleclickpearl:announcements/announce_a8f5bf3eafd3"
+      }
+    ]
+  },
+  "announce_3c3ed8bbd56e": {
+    "subtitle": "subtitle.middleclickpearl.announce_3c3ed8bbd56e",
+    "sounds": [
+      {
+        "name": "middleclickpearl:announcements/announce_3c3ed8bbd56e"
+      }
+    ]
+  },
+  "announce_7880fd6df698": {
+    "subtitle": "subtitle.middleclickpearl.announce_7880fd6df698",
+    "sounds": [
+      {
+        "name": "middleclickpearl:announcements/announce_7880fd6df698"
+      }
+    ]
+  },
+  "announce_8722622f88cd": {
+    "subtitle": "subtitle.middleclickpearl.announce_8722622f88cd",
+    "sounds": [
+      {
+        "name": "middleclickpearl:announcements/announce_8722622f88cd"
+      }
+    ]
+  },
+  "announce_4def53b423ca": {
+    "subtitle": "subtitle.middleclickpearl.announce_4def53b423ca",
+    "sounds": [
+      {
+        "name": "middleclickpearl:announcements/announce_4def53b423ca"
+      }
+    ]
+  },
+  "announce_3f5051bc22be": {
+    "subtitle": "subtitle.middleclickpearl.announce_3f5051bc22be",
+    "sounds": [
+      {
+        "name": "middleclickpearl:announcements/announce_3f5051bc22be"
+      }
+    ]
+  },
+  "announce_9774e96bfd7d": {
+    "subtitle": "subtitle.middleclickpearl.announce_9774e96bfd7d",
+    "sounds": [
+      {
+        "name": "middleclickpearl:announcements/announce_9774e96bfd7d"
+      }
+    ]
+  },
+  "announce_58aadaddca05": {
+    "subtitle": "subtitle.middleclickpearl.announce_58aadaddca05",
+    "sounds": [
+      {
+        "name": "middleclickpearl:announcements/announce_58aadaddca05"
+      }
+    ]
+  },
+  "announce_2fc5d6c5fb1f": {
+    "subtitle": "subtitle.middleclickpearl.announce_2fc5d6c5fb1f",
+    "sounds": [
+      {
+        "name": "middleclickpearl:announcements/announce_2fc5d6c5fb1f"
+      }
+    ]
+  },
+  "announce_4fe4647a390e": {
+    "subtitle": "subtitle.middleclickpearl.announce_4fe4647a390e",
+    "sounds": [
+      {
+        "name": "middleclickpearl:announcements/announce_4fe4647a390e"
+      }
+    ]
+  },
+  "announce_cf73562cc1de": {
+    "subtitle": "subtitle.middleclickpearl.announce_cf73562cc1de",
+    "sounds": [
+      {
+        "name": "middleclickpearl:announcements/announce_cf73562cc1de"
+      }
+    ]
+  },
+  "announce_4a00e7383629": {
+    "subtitle": "subtitle.middleclickpearl.announce_4a00e7383629",
+    "sounds": [
+      {
+        "name": "middleclickpearl:announcements/announce_4a00e7383629"
+      }
+    ]
+  },
+  "announce_1690c7f31c3a": {
+    "subtitle": "subtitle.middleclickpearl.announce_1690c7f31c3a",
+    "sounds": [
+      {
+        "name": "middleclickpearl:announcements/announce_1690c7f31c3a"
+      }
+    ]
+  },
+  "announce_dd9f31258612": {
+    "subtitle": "subtitle.middleclickpearl.announce_dd9f31258612",
+    "sounds": [
+      {
+        "name": "middleclickpearl:announcements/announce_dd9f31258612"
+      }
+    ]
+  },
+  "announce_1939342b8151": {
+    "subtitle": "subtitle.middleclickpearl.announce_1939342b8151",
+    "sounds": [
+      {
+        "name": "middleclickpearl:announcements/announce_1939342b8151"
+      }
+    ]
+  },
+  "announce_da274d4f1476": {
+    "subtitle": "subtitle.middleclickpearl.announce_da274d4f1476",
+    "sounds": [
+      {
+        "name": "middleclickpearl:announcements/announce_da274d4f1476"
+      }
+    ]
+  },
+  "announce_ab758b47f7ae": {
+    "subtitle": "subtitle.middleclickpearl.announce_ab758b47f7ae",
+    "sounds": [
+      {
+        "name": "middleclickpearl:announcements/announce_ab758b47f7ae"
+      }
+    ]
+  },
+  "announce_e3c35bd482ff": {
+    "subtitle": "subtitle.middleclickpearl.announce_e3c35bd482ff",
+    "sounds": [
+      {
+        "name": "middleclickpearl:announcements/announce_e3c35bd482ff"
+      }
+    ]
+  },
+  "announce_9057adae065f": {
+    "subtitle": "subtitle.middleclickpearl.announce_9057adae065f",
+    "sounds": [
+      {
+        "name": "middleclickpearl:announcements/announce_9057adae065f"
+      }
+    ]
+  },
+  "announce_d1a444de880c": {
+    "subtitle": "subtitle.middleclickpearl.announce_d1a444de880c",
+    "sounds": [
+      {
+        "name": "middleclickpearl:announcements/announce_d1a444de880c"
+      }
+    ]
+  },
+  "announce_53d28830b529": {
+    "subtitle": "subtitle.middleclickpearl.announce_53d28830b529",
+    "sounds": [
+      {
+        "name": "middleclickpearl:announcements/announce_53d28830b529"
+      }
+    ]
+  },
+  "announce_e06a94d458e6": {
+    "subtitle": "subtitle.middleclickpearl.announce_e06a94d458e6",
+    "sounds": [
+      {
+        "name": "middleclickpearl:announcements/announce_e06a94d458e6"
+      }
+    ]
+  },
+  "announce_5f5239cd1635": {
+    "subtitle": "subtitle.middleclickpearl.announce_5f5239cd1635",
+    "sounds": [
+      {
+        "name": "middleclickpearl:announcements/announce_5f5239cd1635"
+      }
+    ]
+  },
+  "announce_35f7fb8576b3": {
+    "subtitle": "subtitle.middleclickpearl.announce_35f7fb8576b3",
+    "sounds": [
+      {
+        "name": "middleclickpearl:announcements/announce_35f7fb8576b3"
+      }
+    ]
+  },
+  "announce_bf5380498be6": {
+    "subtitle": "subtitle.middleclickpearl.announce_bf5380498be6",
+    "sounds": [
+      {
+        "name": "middleclickpearl:announcements/announce_bf5380498be6"
+      }
+    ]
+  },
+  "announce_86646eaebd33": {
+    "subtitle": "subtitle.middleclickpearl.announce_86646eaebd33",
+    "sounds": [
+      {
+        "name": "middleclickpearl:announcements/announce_86646eaebd33"
+      }
+    ]
+  },
+  "announce_1a8c0519adca": {
+    "subtitle": "subtitle.middleclickpearl.announce_1a8c0519adca",
+    "sounds": [
+      {
+        "name": "middleclickpearl:announcements/announce_1a8c0519adca"
+      }
+    ]
+  },
+  "announce_e3a3ec3bc455": {
+    "subtitle": "subtitle.middleclickpearl.announce_e3a3ec3bc455",
+    "sounds": [
+      {
+        "name": "middleclickpearl:announcements/announce_e3a3ec3bc455"
+      }
+    ]
+  },
+  "announce_e2a9bb32f063": {
+    "subtitle": "subtitle.middleclickpearl.announce_e2a9bb32f063",
+    "sounds": [
+      {
+        "name": "middleclickpearl:announcements/announce_e2a9bb32f063"
+      }
+    ]
+  },
+  "impact_metal": {
+    "subtitle": "subtitle.middleclickpearl.impact_metal",
+    "sounds": [
+      {
+        "name": "middleclickpearl:impacts/metal"
+      }
+    ]
+  },
+  "impact_glass": {
+    "subtitle": "subtitle.middleclickpearl.impact_glass",
+    "sounds": [
+      {
+        "name": "middleclickpearl:impacts/glass"
+      }
+    ]
+  },
+  "impact_wood": {
+    "subtitle": "subtitle.middleclickpearl.impact_wood",
+    "sounds": [
+      {
+        "name": "middleclickpearl:impacts/wood"
+      }
+    ]
+  },
+  "impact_hit": {
+    "subtitle": "subtitle.middleclickpearl.impact_hit",
+    "sounds": [
+      {
+        "name": "middleclickpearl:impacts/hit"
+      }
+    ]
+  },
+  "impact_plate": {
+    "subtitle": "subtitle.middleclickpearl.impact_plate",
+    "sounds": [
+      {
+        "name": "middleclickpearl:impacts/plate"
+      }
+    ]
+  },
+  "impact_laser": {
+    "subtitle": "subtitle.middleclickpearl.impact_laser",
+    "sounds": [
+      {
+        "name": "middleclickpearl:impacts/laser"
+      }
+    ]
+  },
+  "impact_rail": {
+    "subtitle": "subtitle.middleclickpearl.impact_rail",
+    "sounds": [
+      {
+        "name": "middleclickpearl:impacts/rail"
+      }
+    ]
+  },
+  "impact_blast": {
+    "subtitle": "subtitle.middleclickpearl.impact_blast",
+    "sounds": [
+      {
+        "name": "middleclickpearl:impacts/blast"
+      }
+    ]
+  },
+  "impact_mechanism": {
+    "subtitle": "subtitle.middleclickpearl.impact_mechanism",
+    "sounds": [
+      {
+        "name": "middleclickpearl:impacts/mechanism"
+      }
+    ]
+  },
+  "impact_servo": {
+    "subtitle": "subtitle.middleclickpearl.impact_servo",
+    "sounds": [
+      {
+        "name": "middleclickpearl:impacts/servo"
+      }
+    ]
+  }
+}

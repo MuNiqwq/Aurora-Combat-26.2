@@ -1,0 +1,9 @@
+Audio by Kenney · CC0 1.0 Universal (public domain dedication)
+
+Impact Sounds: https://kenney.nl/assets/impact-sounds
+Sci-fi Sounds: https://kenney.nl/assets/sci-fi-sounds
+License: https://creativecommons.org/publicdomain/zero/1.0/
+
+This build contains ten trimmed and normalized recordings from these packs.
+See ../impact-audio-sources.json for the original filenames, mirror URLs and
+source SHA-256 hashes. No endorsement by Kenney is implied.

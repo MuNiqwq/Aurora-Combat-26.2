@@ -1,0 +1,10 @@
+accessWidener	v2	named
+accessible	method	net/minecraft/client/renderer/RenderPipelines	register	(Lcom/mojang/blaze3d/pipeline/RenderPipeline;)Lcom/mojang/blaze3d/pipeline/RenderPipeline;
+accessible	method	net/minecraft/world/entity/Display$BlockDisplay	setBlockState	(Lnet/minecraft/world/level/block/state/BlockState;)V
+accessible	method	net/minecraft/world/entity/Display	setTransformation	(Lcom/mojang/math/Transformation;)V
+accessible	method	net/minecraft/world/entity/Display	setBrightnessOverride	(Lnet/minecraft/util/Brightness;)V
+accessible	method	net/minecraft/world/entity/Display	setViewRange	(F)V
+accessible	method	net/minecraft/world/entity/Display	setPosRotInterpolationDuration	(I)V
+accessible	method	net/minecraft/world/entity/Display$ItemDisplay	setItemStack	(Lnet/minecraft/world/item/ItemStack;)V
+accessible	method	net/minecraft/world/entity/Display$ItemDisplay	setItemTransform	(Lnet/minecraft/world/item/ItemDisplayContext;)V
+accessible	method	net/minecraft/client/gui/GuiGraphics	submitBlit	(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lcom/mojang/blaze3d/textures/GpuTextureView;Lcom/mojang/blaze3d/textures/GpuSampler;IIIIFFFFI)V

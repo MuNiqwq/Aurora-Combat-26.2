@@ -1,0 +1,82 @@
+[
+  {
+    "event": "impact_metal",
+    "author": "Kenney",
+    "license": "CC0-1.0",
+    "sourceUrl": "https://kenney.nl/assets/impact-sounds",
+    "mirror": "https://raw.githubusercontent.com/GeorgeQLe/assets-sfx-combat/main/assets/kenney/impact-sounds/Audio/impactMetal_heavy_000.ogg",
+    "sourceSha256": "e07045693e4a2b3d165c424e3dab4c781d9ff8880a386880ac89a51315d7f831"
+  },
+  {
+    "event": "impact_glass",
+    "author": "Kenney",
+    "license": "CC0-1.0",
+    "sourceUrl": "https://kenney.nl/assets/impact-sounds",
+    "mirror": "https://raw.githubusercontent.com/GeorgeQLe/assets-sfx-combat/main/assets/kenney/impact-sounds/Audio/impactGlass_medium_000.ogg",
+    "sourceSha256": "9252d50bfb85edb17d6073c4a7806e10cdb9de56d3dbfc93a4b9727146d2df6d"
+  },
+  {
+    "event": "impact_wood",
+    "author": "Kenney",
+    "license": "CC0-1.0",
+    "sourceUrl": "https://kenney.nl/assets/impact-sounds",
+    "mirror": "https://raw.githubusercontent.com/GeorgeQLe/assets-sfx-combat/main/assets/kenney/impact-sounds/Audio/impactPlank_medium_000.ogg",
+    "sourceSha256": "8403cd7a043f0391574c88c55dd205743725b5363d2407f6de145f201690b68f"
+  },
+  {
+    "event": "impact_hit",
+    "author": "Kenney",
+    "license": "CC0-1.0",
+    "sourceUrl": "https://kenney.nl/assets/impact-sounds",
+    "mirror": "https://raw.githubusercontent.com/GeorgeQLe/assets-sfx-combat/main/assets/kenney/impact-sounds/Audio/impactGeneric_light_000.ogg",
+    "sourceSha256": "f0e982611e97512fee5f777986b67e8b435434b601f94992ec044f7e89fb5acb"
+  },
+  {
+    "event": "impact_plate",
+    "author": "Kenney",
+    "license": "CC0-1.0",
+    "sourceUrl": "https://kenney.nl/assets/impact-sounds",
+    "mirror": "https://raw.githubusercontent.com/GeorgeQLe/assets-sfx-combat/main/assets/kenney/impact-sounds/Audio/impactPlate_heavy_000.ogg",
+    "sourceSha256": "112d4f93ddcc370b410630f971c0f5d991856102da9c76bc5c5540d388e75aaa"
+  },
+  {
+    "event": "impact_laser",
+    "author": "Kenney",
+    "license": "CC0-1.0",
+    "sourceUrl": "https://kenney.nl/assets/sci-fi-sounds",
+    "mirror": "https://raw.githubusercontent.com/GeorgeQLe/assets-sfx-combat/main/assets/kenney/sci-fi-sounds/Audio/laserSmall_000.ogg",
+    "sourceSha256": "72b589eadd41781257ac859e4f4d030222e623390e4a1a83f6d05329a6e026f1"
+  },
+  {
+    "event": "impact_rail",
+    "author": "Kenney",
+    "license": "CC0-1.0",
+    "sourceUrl": "https://kenney.nl/assets/sci-fi-sounds",
+    "mirror": "https://raw.githubusercontent.com/GeorgeQLe/assets-sfx-combat/main/assets/kenney/sci-fi-sounds/Audio/laserLarge_000.ogg",
+    "sourceSha256": "a56d95794cd732d6c2d66ce488c14cf557fe526c282897c9a77675c2bd9b77e6"
+  },
+  {
+    "event": "impact_blast",
+    "author": "Kenney",
+    "license": "CC0-1.0",
+    "sourceUrl": "https://kenney.nl/assets/sci-fi-sounds",
+    "mirror": "https://raw.githubusercontent.com/GeorgeQLe/assets-sfx-combat/main/assets/kenney/sci-fi-sounds/Audio/explosionCrunch_000.ogg",
+    "sourceSha256": "4b597d658d0ae101f0a030fbeea5fc3a4292ab85f017470a8254a8e7959cbd69"
+  },
+  {
+    "event": "impact_mechanism",
+    "author": "Kenney",
+    "license": "CC0-1.0",
+    "sourceUrl": "https://kenney.nl/assets/sci-fi-sounds",
+    "mirror": "https://raw.githubusercontent.com/GeorgeQLe/assets-sfx-combat/main/assets/kenney/sci-fi-sounds/Audio/doorClose_000.ogg",
+    "sourceSha256": "c9134651ebbd7c016f90393aee495ff8120bd343bb7569b689a7506987ebd6c2"
+  },
+  {
+    "event": "impact_servo",
+    "author": "Kenney",
+    "license": "CC0-1.0",
+    "sourceUrl": "https://kenney.nl/assets/sci-fi-sounds",
+    "mirror": "https://raw.githubusercontent.com/GeorgeQLe/assets-sfx-combat/main/assets/kenney/sci-fi-sounds/Audio/impactMetal_000.ogg",
+    "sourceSha256": "956c6612a256aa1a67a2327fffe2454f6b1d82e4c1c2be28fd66916335d5b1d6"
+  }
+]

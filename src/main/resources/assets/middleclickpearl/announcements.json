@@ -1,0 +1,250 @@
+{
+  "version": 1,
+  "sounds": [
+    {
+      "id": "announce_aac5b6462575",
+      "title": "冰冰冰",
+      "group": "精选",
+      "duration": 1.47,
+      "source": "冰冰冰.mp3"
+    },
+    {
+      "id": "announce_119a1643dc6d",
+      "title": "三角洲行动 · 普通击杀",
+      "group": "三角洲行动",
+      "duration": 0.68,
+      "source": "三角洲行动/01_普通击杀/k_deltaforce_normal.wav"
+    },
+    {
+      "id": "announce_f5072a709098",
+      "title": "三角洲行动 · 爆头击杀音",
+      "group": "三角洲行动",
+      "duration": 0.86,
+      "source": "三角洲行动/02_爆头击杀/k_deltaforce_headshot.wav"
+    },
+    {
+      "id": "announce_2f31a52ebe74",
+      "title": "守望先锋 · 普通击杀 · OW1",
+      "group": "守望先锋",
+      "duration": 0.55,
+      "source": "守望先锋/01_普通击杀/killsound_ow_normal.wav"
+    },
+    {
+      "id": "announce_28549d4dee0d",
+      "title": "守望先锋 · 普通击杀 · OW2",
+      "group": "守望先锋",
+      "duration": 0.99,
+      "source": "守望先锋/01_普通击杀/killsound_ow2_normal.wav"
+    },
+    {
+      "id": "announce_2620fc30a112",
+      "title": "战地1 · 普通击杀",
+      "group": "战地1",
+      "duration": 2.55,
+      "source": "战地1/01_普通击杀/killsound_bf1_normal.wav"
+    },
+    {
+      "id": "announce_a8f5bf3eafd3",
+      "title": "战地1 · 爆头击杀音",
+      "group": "战地1",
+      "duration": 3.44,
+      "source": "战地1/02_爆头击杀/killsound_bf1_headshot.wav"
+    },
+    {
+      "id": "announce_3c3ed8bbd56e",
+      "title": "战地5 · 普通击杀",
+      "group": "战地5",
+      "duration": 1.88,
+      "source": "战地5/01_普通击杀/killsound_bfv_normal.wav"
+    },
+    {
+      "id": "announce_7880fd6df698",
+      "title": "战地6 · 爆头击杀音",
+      "group": "战地6",
+      "duration": 1.84,
+      "source": "战地6/02_爆头击杀/k_bf6_headshot_v1_01.wav"
+    },
+    {
+      "id": "announce_8722622f88cd",
+      "title": "终极角逐 · 普通击杀",
+      "group": "终极角逐",
+      "duration": 2.54,
+      "source": "终极角逐/01_普通击杀/killsound_TheFinals_normal.wav"
+    },
+    {
+      "id": "announce_4def53b423ca",
+      "title": "终极角逐 · 爆头击杀音",
+      "group": "终极角逐",
+      "duration": 3.55,
+      "source": "终极角逐/02_爆头击杀/killsound_TheFinals_headshot.wav"
+    },
+    {
+      "id": "announce_3f5051bc22be",
+      "title": "APEX 英雄 · 破甲音",
+      "group": "APEX 英雄",
+      "duration": 1.49,
+      "source": "APEX英雄/03_破甲/k_apex_shieldbreak.wav"
+    },
+    {
+      "id": "announce_9774e96bfd7d",
+      "title": "COD · 黑色行动6 · 普通击杀",
+      "group": "COD · 黑色行动6",
+      "duration": 0.41,
+      "source": "COD_黑色行动6/01_普通击杀/killsound_BO6_normal.wav"
+    },
+    {
+      "id": "announce_58aadaddca05",
+      "title": "COD · 黑色行动6 · 爆头击杀音 · 1",
+      "group": "COD · 黑色行动6",
+      "duration": 1.14,
+      "source": "COD_黑色行动6/02_爆头击杀/killsound_BO6_headshot1.wav"
+    },
+    {
+      "id": "announce_2fc5d6c5fb1f",
+      "title": "COD · 黑色行动6 · 爆头击杀音 · 2",
+      "group": "COD · 黑色行动6",
+      "duration": 1.16,
+      "source": "COD_黑色行动6/02_爆头击杀/killsound_BO6_headshot2.wav"
+    },
+    {
+      "id": "announce_4fe4647a390e",
+      "title": "COD · 黑色行动6 · 爆头击杀音 · 3",
+      "group": "COD · 黑色行动6",
+      "duration": 1.08,
+      "source": "COD_黑色行动6/02_爆头击杀/killsound_BO6_headshot3.wav"
+    },
+    {
+      "id": "announce_cf73562cc1de",
+      "title": "COD · 黑色行动7 · 爆头击杀音",
+      "group": "COD · 黑色行动7",
+      "duration": 1.14,
+      "source": "COD_黑色行动7/02_爆头击杀/k_bo7_headshot.wav"
+    },
+    {
+      "id": "announce_4a00e7383629",
+      "title": "COD · MW3 · 普通击杀",
+      "group": "COD · MW3",
+      "duration": 0.88,
+      "source": "COD_MW3/01_普通击杀/Killsound_MW3_normal.wav"
+    },
+    {
+      "id": "announce_1690c7f31c3a",
+      "title": "COD · MW3 · 爆头击杀音",
+      "group": "COD · MW3",
+      "duration": 1.16,
+      "source": "COD_MW3/02_爆头击杀/Killsound_MW3_headshot.wav"
+    },
+    {
+      "id": "announce_dd9f31258612",
+      "title": "CODM · 高达双刀近战武器",
+      "group": "CODM",
+      "duration": 1.39,
+      "source": "codm/高达双刀近战武器音效.wav"
+    },
+    {
+      "id": "announce_1939342b8151",
+      "title": "CODM · 红莲天珠",
+      "group": "CODM",
+      "duration": 1.71,
+      "source": "codm/红莲天珠.wav"
+    },
+    {
+      "id": "announce_da274d4f1476",
+      "title": "CODM · 红色彗星",
+      "group": "CODM",
+      "duration": 2.07,
+      "source": "codm/红色彗星.wav"
+    },
+    {
+      "id": "announce_ab758b47f7ae",
+      "title": "CODM · 机要特工",
+      "group": "CODM",
+      "duration": 1.28,
+      "source": "codm/机要特工.wav"
+    },
+    {
+      "id": "announce_e3c35bd482ff",
+      "title": "CODM · 狼狙",
+      "group": "CODM",
+      "duration": 3.52,
+      "source": "codm/狼狙.wav"
+    },
+    {
+      "id": "announce_9057adae065f",
+      "title": "CODM · 离子单元",
+      "group": "CODM",
+      "duration": 2.3,
+      "source": "codm/离子单元.wav"
+    },
+    {
+      "id": "announce_d1a444de880c",
+      "title": "CODM · 命运之手",
+      "group": "CODM",
+      "duration": 2.39,
+      "source": "codm/命运之手.wav"
+    },
+    {
+      "id": "announce_53d28830b529",
+      "title": "CODM · 墨龙",
+      "group": "CODM",
+      "duration": 2.67,
+      "source": "codm/墨龙.wav"
+    },
+    {
+      "id": "announce_e06a94d458e6",
+      "title": "CODM · 泡泡机",
+      "group": "CODM",
+      "duration": 2.03,
+      "source": "codm/泡泡机.wav"
+    },
+    {
+      "id": "announce_5f5239cd1635",
+      "title": "CODM · 闪耀明星",
+      "group": "CODM",
+      "duration": 1.34,
+      "source": "codm/闪耀明星.wav"
+    },
+    {
+      "id": "announce_35f7fb8576b3",
+      "title": "CODM · 天宫炽亮",
+      "group": "CODM",
+      "duration": 1.51,
+      "source": "codm/天宫炽亮.wav"
+    },
+    {
+      "id": "announce_bf5380498be6",
+      "title": "CODM · 涡轮喷+APEX击杀",
+      "group": "CODM",
+      "duration": 1.97,
+      "source": "codm/涡轮喷+APEX击杀音效.wav"
+    },
+    {
+      "id": "announce_86646eaebd33",
+      "title": "CODM · 先进火力",
+      "group": "CODM",
+      "duration": 1.67,
+      "source": "codm/先进火力.wav"
+    },
+    {
+      "id": "announce_1a8c0519adca",
+      "title": "CODM · 亚特兰蒂斯",
+      "group": "CODM",
+      "duration": 2.75,
+      "source": "codm/亚特兰蒂斯.wav"
+    },
+    {
+      "id": "announce_e3a3ec3bc455",
+      "title": "CODM · M1887最终审判",
+      "group": "CODM",
+      "duration": 3.07,
+      "source": "codm/M1887最终审判.wav"
+    },
+    {
+      "id": "announce_e2a9bb32f063",
+      "title": "CODM · R90电狐星",
+      "group": "CODM",
+      "duration": 2.88,
+      "source": "codm/R90电狐星.wav"
+    }
+  ]
+}

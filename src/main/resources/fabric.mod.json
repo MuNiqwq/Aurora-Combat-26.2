@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "middleclickpearl",
+  "version": "${version}",
+  "name": "Aurora Combat 正式版",
+  "description": "客户端战斗特效、击杀播报、刀皮与自由快捷栏。",
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.codex.middleclickpearl.AuroraClient"
+    ]
+  },
+  "accessWidener": "aurora.classtweaker",
+  "mixins": [
+    "middleclickpearl.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "26.2",
+    "java": ">=25",
+    "fabric-api": ">=0.158.0+26.2"
+  }
+}
