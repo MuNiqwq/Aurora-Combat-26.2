@@ -38,9 +38,9 @@ public final class NumberSettingScreen extends GlassScreen {
     @Override public boolean isPauseScreen() { return false; }
     @Override public void extractRenderState(GuiGraphicsExtractor c, int mx, int my, float delta) {
         int glassWidth = Math.min(width - 8, 452); pane(c, (width - glassWidth) / 2, height / 2 - 104, glassWidth, 216);
-        c.drawCenteredString(font, title, width / 2, height / 2 - 60, 0xFF8CFFEB);
-        c.drawCenteredString(font, Double.isInfinite(max) ? "输入正整数 · 不设上限 · Esc 取消" : "范围 " + Integer.toString((int)min) + " – " + Integer.toString((int)max) + " · Esc 取消", width / 2, height / 2 - 34, 0xFFD2E0F3);
-        c.drawCenteredString(font, error, width / 2, height / 2 + 19, 0xFFFF8D94);
-        super.render(c, mx, my, delta);
+        c.centeredText(font, title, width / 2, height / 2 - 60, 0xFF8CFFEB);
+        c.centeredText(font, Double.isInfinite(max) ? "输入正整数 · 不设上限 · Esc 取消" : "范围 " + Integer.toString((int)min) + " – " + Integer.toString((int)max) + " · Esc 取消", width / 2, height / 2 - 34, 0xFFD2E0F3);
+        c.centeredText(font, error, width / 2, height / 2 + 19, 0xFFFF8D94);
+        super.extractRenderState(c, mx, my, delta);
     }
 }

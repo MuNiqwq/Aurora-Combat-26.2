@@ -221,8 +221,8 @@ public final class RemasterRenderer {
         show(ctx,x,y,size,size);
     }
     private static void show(net.minecraft.client.gui.GuiGraphicsExtractor ctx,int x,int y,int w,int h){
-        ctx.submitBlit(RenderPipelines.GUI_TEXTURED,preview.getColorTextureView(),RenderSystem.getSamplerCache().getClampToEdge(com.mojang.blaze3d.textures.FilterMode.LINEAR),
-                x,y,x+w,y+h,0,1,1,0,0xffffffff);
+        ctx.blit(preview.getColorTextureView(),RenderSystem.getSamplerCache().getClampToEdge(com.mojang.blaze3d.textures.FilterMode.LINEAR),
+                x,y,x+w,y+h,0,1,1,0);
     }
 
     private static float smooth(float a, float b, float x) { float t = Math.clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }

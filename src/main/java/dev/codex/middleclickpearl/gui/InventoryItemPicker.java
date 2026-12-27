@@ -46,8 +46,8 @@ public final class InventoryItemPicker extends GlassScreen {
     @Override public boolean mouseScrolled(double x, double y, double horizontal, double vertical) { page = Math.clamp(page - (int)Math.signum(vertical), 0, pages - 1); rebuild(); return true; }
     @Override public void extractRenderState(GuiGraphicsExtractor c, int mx, int my, float delta) {
         pane(c, x, y, w, h);
-        c.drawString(font, "物品库 · 搜索中文名称或英文 ID", x + 16, y + 16, 0xFF8CFFEB);
-        c.drawCenteredString(font, (page + 1) + " / " + pages + " · " + choices.size() + " 项", x + w / 2, y + h - 28, 0xFFD2E0F3);
-        super.render(c, mx, my, delta);
+        c.text(font, "物品库 · 搜索中文名称或英文 ID", x + 16, y + 16, 0xFF8CFFEB);
+        c.centeredText(font, (page + 1) + " / " + pages + " · " + choices.size() + " 项", x + w / 2, y + h - 28, 0xFFD2E0F3);
+        super.extractRenderState(c, mx, my, delta);
     }
 }

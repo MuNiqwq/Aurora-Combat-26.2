@@ -24,9 +24,7 @@ public abstract class GlassScreen extends Screen {
             .withLocation(Identifier.fromNamespaceAndPath("middleclickpearl", "pipeline/glass"))
             .withVertexShader(Identifier.withDefaultNamespace("core/position_tex_color"))
             .withFragmentShader(Identifier.fromNamespaceAndPath("middleclickpearl", "core/glass"))
-            .withUniform("DynamicTransforms", UniformType.UNIFORM_BUFFER)
-            .withBindGroupLayout(BindGroupLayout.builder().withUniform("Projection", UniformType.UNIFORM_BUFFER).build())
-            .withSampler("Sampler0")
+            .withBindGroupLayout(BindGroupLayout.builder().withUniform("DynamicTransforms", UniformType.UNIFORM_BUFFER).withUniform("Projection", UniformType.UNIFORM_BUFFER).withSampler("Sampler0").build())
             .withVertexBinding(0, DefaultVertexFormat.POSITION_TEX_COLOR).withPrimitiveTopology(PrimitiveTopology.QUADS)
             .withDepthStencilState(java.util.Optional.empty())
             .withCull(false).withColorTargetState(new ColorTargetState(java.util.Optional.of(BlendFunction.TRANSLUCENT), GpuFormat.RGBA8_UNORM, ColorTargetState.WRITE_RED | ColorTargetState.WRITE_GREEN | ColorTargetState.WRITE_BLUE | ColorTargetState.WRITE_ALPHA)).build());
@@ -51,18 +49,18 @@ public abstract class GlassScreen extends Screen {
     }
 
     static void drawGlass(GuiGraphicsExtractor c, int x, int y, int w, int h, int tint) {
-        c.submitBlit(GLASS, scene.getColorTextureView(), RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR),
-                x, y, x + w, y + h, 0, 1, 0, 1, tint);
+        c.blit(scene.getColorTextureView(), RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR),
+                x, y, x + w, y + h, 0, 1, 0, 1);
     }
 
     static void drawBladeSample(GuiGraphicsExtractor c,int x,int y,int w,int h){
-        c.submitBlit(RenderPipelines.GUI_TEXTURED,scene.getColorTextureView(),RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR),
-                x,y,x+w,y+h,0,1,1,0,0xffffffff);
+        c.blit(scene.getColorTextureView(),RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR),
+                x,y,x+w,y+h,0,1,1,0);
     }
     static void drawWorldSample(GuiGraphicsExtractor c,int x,int y,int w,int h,int width,int height){
         float dv=.405f,du=dv*w*height/(width*h);
-        c.submitBlit(RenderPipelines.GUI_TEXTURED,scene.getColorTextureView(),RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR),
-                x,y,x+w,y+h,.5f-du,.5f+du,.5f+dv,.5f-dv,0xffffffff);
+        c.blit(scene.getColorTextureView(),RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR),
+                x,y,x+w,y+h,.5f-du,.5f+du,.5f+dv,.5f-dv);
     }
 
     static void pane(GuiGraphicsExtractor c, int x, int y, int w, int h) {

@@ -213,7 +213,7 @@ public final class LrBlade {
             try(var in=zip.getInputStream(zip.getEntry(ROOT+"textures/melee/"+id+"_uv.png"))) {
                 Minecraft.getInstance().getTextureManager().register(tex,new DynamicTexture(()->id,NativeImage.read(in)));
             }
-            layer=RenderTypes.entityCutoutNoCull(tex);
+            layer=RenderTypes.entityCutout(tex);
         }
     }
 
@@ -396,7 +396,7 @@ public final class LrBlade {
             if(before!=started)audio.start(action);
             audio.tick(t);
         }
-        var skin=RenderTypes.entityCutoutNoCull(player.getSkin().body().texturePath());
+        var skin=RenderTypes.entityCutout(player.getSkin().body().texturePath());
         if(apex!=null){
             if(before!=started)apex.start(action,segment,player);
             float length=apex.stowTime();

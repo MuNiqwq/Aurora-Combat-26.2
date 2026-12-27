@@ -37,7 +37,7 @@ public final class FreeBarLayout extends Screen {
             g.fill(x,y+1,x+n,y+n-1,color);
             g.fill(x+1,y+1,x+n-1,y+n-1,selected ? 0xFF17404D : 0xEE101B2B);
             String key = StudioTheme.fit(font,cell.name(), Math.max(30,n+6));
-            g.drawCenteredString(font,key,mid,y-11,selected ? color : 0xFFEAF6FF);
+            g.centeredText(font,key,mid,y-11,selected ? color : 0xFFEAF6FF);
             ItemStack stack = slot < 0 ? ItemStack.EMPTY : inv.getItem(slot);
             if (slot < 0 && !cell.item.isEmpty() && !cell.item.startsWith("@"))
                 stack = BuiltInRegistries.ITEM.getValue(Identifier.parse(cell.item)).getDefaultInstance();
@@ -46,12 +46,12 @@ public final class FreeBarLayout extends Screen {
                 m.pushMatrix();
                 m.translate(x+2f,y+2f);
                 m.scale((n-4)/16f,(n-4)/16f);
-                g.renderItem(stack,0,0);
+                g.item(stack,0,0);
                 if (slot >= 0) g.renderItemDecorations(font,stack,0,0);
                 m.popMatrix();
             } else {
                 String name = cell.item.isEmpty() ? ""+index : ItemGroup.title(cell.item);
-                g.drawCenteredString(font, font.plainSubstrByWidth(name,n-3),mid,y+n/2-4,0xFFBDD5ED);
+                g.centeredText(font, font.plainSubstrByWidth(name,n-3),mid,y+n/2-4,0xFFBDD5ED);
             }
             if (slot < 0) g.fill(x+1,y+1,x+n-1,y+n-1,0x60101B2B);
             if (selected) g.fill(x+3,y+n-2,x+n-3,y+n,color);
@@ -108,7 +108,7 @@ public final class FreeBarLayout extends Screen {
 
     @Override public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float delta) {
         int y = my < 42 ? height-23 : 12;
-        g.drawCenteredString(font,"左键拖动   ·   滚轮缩放   ·   右键配置   ·   Esc 保存",width/2,y,0xFFE9F7FF);
+        g.centeredText(font,"左键拖动   ·   滚轮缩放   ·   右键配置   ·   Esc 保存",width/2,y,0xFFE9F7FF);
         draw(minecraft,g,dragging == null ? hit(mx,my) : dragging);
     }
 

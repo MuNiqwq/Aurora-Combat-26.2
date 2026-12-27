@@ -94,7 +94,7 @@ public final class RodTrail {
             flight.previous=next;
         }
         if (marks.isEmpty()) return;
-        var camera=client.gameRenderer.getMainCamera();
+        var camera=client.gameRenderer.mainCamera();
         for (var mark:marks) {
             int age=time-mark.born();
             float life=1-age/(float)mark.lifetime();

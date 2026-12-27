@@ -35,13 +35,13 @@ final class StudioButton extends AbstractWidget {
         surface(context, getX(), getY(), getWidth(), getHeight(), !active ? BASE : isFocused() || chosen ? SELECT : hover ? HOVER : TILE);
         var font = Minecraft.getInstance().font;
         if (switchValue != null) {
-            context.drawString(font, fit(font, getMessage().getString(), getWidth() - 42), getX() + 10,
+            context.text(font, fit(font, getMessage().getString(), getWidth() - 42), getX() + 10,
                     getY() + (getHeight() - 8) / 2, TEXT, false);
             toggleTrack(context, getX() + getWidth() - 30, getY() + getHeight() / 2 - 5, switchValue.getAsBoolean());
             return;
         }
         String title = fit(font, getMessage().getString(), getWidth() - 12);
         int left = getWidth() <= 130 ? (getWidth() - font.width(title)) / 2 : 9;
-        context.drawString(font, title, getX() + left, getY() + (getHeight() - 8) / 2, !active ? MUTED : chosen ? accent : TEXT, false);
+        context.text(font, title, getX() + left, getY() + (getHeight() - 8) / 2, !active ? MUTED : chosen ? accent : TEXT, false);
     }
 }

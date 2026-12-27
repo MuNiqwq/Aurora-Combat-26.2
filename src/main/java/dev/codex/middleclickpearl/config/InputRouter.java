@@ -33,7 +33,7 @@ public final class InputRouter {
 
     public static boolean press(Minecraft client, int code, boolean mouse) {
         CombatConfig config = AuroraClient.config;
-        if (client.getOverlay() != null || client.gui.screen() instanceof CombatScreen) { return false; }
+        if (client.gui.overlay() != null || client.gui.screen() instanceof CombatScreen) { return false; }
         boolean menuContext = client.gui.screen() == null || client.gui.screen() instanceof PauseScreen
                 || client.gui.screen() instanceof TitleScreen;
         if (menuContext && code == config.menuKey && mouse == config.menuMouse) {

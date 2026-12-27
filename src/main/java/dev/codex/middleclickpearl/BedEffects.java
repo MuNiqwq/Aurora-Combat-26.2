@@ -123,7 +123,7 @@ public final class BedEffects {
         },at,1);
         if(choice==Style.BOLT)AuroraClient.EFFECTS.bedLightning(world,at);
         else {
-            var eye=c.gameRenderer.getMainCamera().position();
+            var eye=c.gameRenderer.mainCamera().position();
             scene=new Scene(choice,at,clock,Math.atan2(eye.x-at.x,eye.z-at.z));
         }
     }

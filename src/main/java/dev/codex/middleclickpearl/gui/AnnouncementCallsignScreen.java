@@ -21,8 +21,8 @@ public final class AnnouncementCallsignScreen extends GlassScreen {
     @Override public boolean isPauseScreen() { return false; }
     @Override public void extractRenderState(GuiGraphicsExtractor c, int x, int y, float delta) {
         int glassWidth = Math.min(width - 8, 452); pane(c, (width - glassWidth) / 2, height / 2 - 104, glassWidth, 216);
-        c.drawCenteredString(font, "自定义动态名号 · 最多 16 字符", width / 2, height / 2 - 48, 0xFFFFD882);
-        c.drawCenteredString(font, "用于新增的 8 种动态名号播报框", width / 2, height / 2 - 28, 0xFFD2E0F3);
+        c.centeredText(font, "自定义动态名号 · 最多 16 字符", width / 2, height / 2 - 48, 0xFFFFD882);
+        c.centeredText(font, "用于新增的 8 种动态名号播报框", width / 2, height / 2 - 28, 0xFFD2E0F3);
         super.extractRenderState(c, x, y, delta);
     }
 }

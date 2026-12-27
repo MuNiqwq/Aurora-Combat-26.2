@@ -74,9 +74,9 @@ public final class IntervalSettingScreen extends GlassScreen {
     @Override public void extractRenderState(GuiGraphicsExtractor c,int mx,int my,float delta) {
         int w=Math.min(width-32,420),x=(width-w)/2,y=height/2,half=(w-12)/2;
         int glassWidth = Math.min(width - 8, 452); pane(c, (width - glassWidth) / 2, height / 2 - 104, glassWidth, 216);
-        c.drawCenteredString(font,title,width/2,y-82,0xFF8CFFEB);
-        c.drawCenteredString(font,"范围 "+allowedMin+"–"+allowedMax+" "+unit+" · 相同为固定值",width/2,y-62,0xFFD2E0F3);
-        c.drawString(font,"最小值（"+unit+"）",x,y-39,0xFFE7ECFA); c.drawString(font,"最大值（"+unit+"）",x+half+12,y-39,0xFFE7ECFA);
-        c.drawCenteredString(font,error,width/2,y+42,0xFFFF8D94); super.render(c,mx,my,delta);
+        c.centeredText(font,title,width/2,y-82,0xFF8CFFEB);
+        c.centeredText(font,"范围 "+allowedMin+"–"+allowedMax+" "+unit+" · 相同为固定值",width/2,y-62,0xFFD2E0F3);
+        c.text(font,"最小值（"+unit+"）",x,y-39,0xFFE7ECFA); c.text(font,"最大值（"+unit+"）",x+half+12,y-39,0xFFE7ECFA);
+        c.centeredText(font,error,width/2,y+42,0xFFFF8D94); super.extractRenderState(c,mx,my,delta);
     }
 }

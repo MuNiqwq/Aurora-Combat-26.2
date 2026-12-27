@@ -309,16 +309,16 @@ public final class CombatScreen extends GlassScreen {
         int h=Math.min(w,area-(kill?(minecraft.level!=null&&!config().currentFinish().isShader()?98:74):56));
         var items=dev.codex.middleclickpearl.effect.RodTrail.ITEMS;
         String title=kill?choice.name():trail<8?dev.codex.middleclickpearl.effect.LightTrail.STYLES[trail]:items[trail-8].getName(new net.minecraft.world.item.ItemStack(items[trail-8])).getString();
-        c.drawString(font,fit(font,title,w),x,by+6,TEXT,false);
+        c.text(font,fit(font,title,w),x,by+6,TEXT,false);
         String type=kill?live!=null?"实景":!choice.isShader()?"原版":choice.shader().actor()?"角色终结":"着色器":trail<8?"着色器":"原版";
-        if(font.width(title+type)+10<w)c.drawString(font,type,x+w-font.width(type),by+6,CYAN,false);
+        if(font.width(title+type)+10<w)c.text(font,type,x+w-font.width(type),by+6,CYAN,false);
         c.enableScissor(x,y,x+w,y+h);
         if(live!=null){
             if(!AuroraClient.EFFECTS.menuActive())AuroraClient.EFFECTS.menuPreview(minecraft,live.original());
             drawWorldSample(c,x,y,w,h,width,height);
         }else if(kill && !choice.isShader()){
             surface(c,x,y,w,h,NAV);
-            c.drawString(font,"进入世界预览",x+6,y+h/2,MUTED,false);
+            c.text(font,"进入世界预览",x+6,y+h/2,MUTED,false);
         }else if(kill || trail<8){
             dev.codex.middleclickpearl.remaster.RemasterRenderer.sample(c,x,y,w,h,seconds,kill?choice.shader():null,kill?null:cfg,trail);
         }else{
@@ -335,7 +335,7 @@ public final class CombatScreen extends GlassScreen {
                 if(cfg.trailSpin)matrix.rotate(i*.14f);
                 float scale=(float)cfg.trailSize*3*life*(2-life);
                 matrix.scale(scale,scale);
-                c.renderItem(stack,-8,-8);
+                c.item(stack,-8,-8);
                 matrix.popMatrix();
             }
         }
@@ -345,7 +345,7 @@ public final class CombatScreen extends GlassScreen {
         String detail=kill?choice.description():"悬停预览，点击选择";
         for(var line:font.split(Component.literal(detail),w)){
             if(lineY+10>end)break;
-            c.drawString(font,line,x,lineY,MUTED,false);
+            c.text(font,line,x,lineY,MUTED,false);
             lineY+=11;
         }
     }
@@ -409,7 +409,7 @@ public final class CombatScreen extends GlassScreen {
         int x=stageX,y=by+24,w=stageW,h=Math.min(w,bottom-y-30);
         float seconds=(System.nanoTime()-sampleStart)*1e-9f;
         String title=tab==13?HITS[id]:tab==12?LrBlade.NAMES[id-3]:BedEffects.STYLES[id].title;
-        c.drawString(font,fit(font,title,w),x,by+6,CYAN,false);
+        c.text(font,fit(font,title,w),x,by+6,CYAN,false);
         surface(c,x,y,w,h,NAV);
         c.enableScissor(x,y,x+w,y+h);
         if(tab==12){
@@ -419,24 +419,24 @@ public final class CombatScreen extends GlassScreen {
                 drawBladeSample(c,x,y+(h-hh)/2,w,hh);
             }else{
                 LrBlade.preview(-1);
-                c.drawString(font,fit(font,LrBlade.available(id)?"进入第一人称预览":"资源不可用",w-8),x+4,y+h/2,MUTED,false);
+                c.text(font,fit(font,LrBlade.available(id)?"进入第一人称预览":"资源不可用",w-8),x+4,y+h/2,MUTED,false);
             }
         }else if(tab==10 && id==0){
             int cycle=(int)(seconds*20);
             if(minecraft.player!=null){
                 if(cycle/30!=boltCycle){
                     boltCycle=cycle/30;
-                    var camera=minecraft.gameRenderer.getMainCamera();
+                    var camera=minecraft.gameRenderer.mainCamera();
                     AuroraClient.EFFECTS.bedLightning(minecraft.level,camera.position().add(net.minecraft.world.phys.Vec3.directionFromRotation(camera.xRot(),camera.yRot()).scale(7)).add(0,-2.4,0));
                 }
                 drawWorldSample(c,x,y,w,h,width,height);
-            }else c.drawString(font,"进入世界预览",x+6,y+h/2,MUTED,false);
+            }else c.text(font,"进入世界预览",x+6,y+h/2,MUTED,false);
         }else{
             boltCycle=-1;
             dev.codex.middleclickpearl.remaster.RemasterRenderer.detail(c,x+(w-h)/2,y,h,seconds,tab==10?BedEffects.STYLES[id]:null,id);
         }
         c.disableScissor();
-        if(bottom-y-h>44)c.drawString(font,fit(font,tab==10?BedEffects.STYLES[id].detail:"悬停预览，点击选择",w),x,y+h+7,MUTED,false);
+        if(bottom-y-h>44)c.text(font,fit(font,tab==10?BedEffects.STYLES[id].detail:"悬停预览，点击选择",w),x,y+h+7,MUTED,false);
     }
     private int boltCycle=-1;
     private void previewControls(){
@@ -532,7 +532,7 @@ public final class CombatScreen extends GlassScreen {
             y+=15;
             for(int i=0;i<count;i++){
                 int id=i;
-                var b=button(i%cols*(w+3),y+i/cols*24,w,21,light?shaders[i]:items[i].getName().getString(),()->{
+                var b=button(i%cols*(w+3),y+i/cols*24,w,21,light?shaders[i]:items[i].getName(new net.minecraft.world.item.ItemStack(items[i])).getString(),()->{
                     cfg.shaderTrail=light;
                     if(light)cfg.ribbon=id;else cfg.trailItem=id;
                     save();rebuild();
@@ -746,13 +746,13 @@ public final class CombatScreen extends GlassScreen {
         int brandX = px + (sidebar >= 100 ? 15 : 7);
         icon(context, 11, brandX, mid - 9, CYAN);
         text(context, font, "AURORA", brandX + 24, mid - 4, TEXT, sidebar >= 100 ? 1.25f : 1f);
-        if (ph >= 310) context.drawString(font, "正式版 1.0.0", brandX, py + ph - 18, MUTED, false);
+        if (ph >= 310) context.text(font, "正式版 1.0.0", brandX, py + ph - 18, MUTED, false);
         text(context, font, TABS[tab], bx, mid - 6, TEXT, 1.5f);
         int statusX = px + pw - 44 - font.width(status);
         boolean statusFits = statusX >= bx + font.width(TABS[tab]) * 1.5 + 12;
         if (statusFits) {
             context.fill(statusX - 8, mid - 2, statusX - 4, mid + 2, statusColor == MUTED ? CYAN : statusColor);
-            context.drawString(font, status, statusX, mid - 4, statusColor, false);
+            context.text(font, status, statusX, mid - 4, statusColor, false);
         }
         context.enableScissor(bx, by - 3, bx + bw + 1, bottom);
         if (tab == 0 && scroll < bannerHeight + 3) {
@@ -760,7 +760,7 @@ public final class CombatScreen extends GlassScreen {
             context.enableScissor(bx, y, bx + bw, y + bannerHeight);
             ribbon(context, bx, y, bw, bannerHeight);
             text(context, font, bannerTitle, bx + 13, y + (bannerHeight > 70 ? 14 : 5), TEXT, bannerHeight > 70 ? 2f : 1.5f);
-            context.drawString(font, bannerDetail, bx + 13, y + (bannerHeight > 70 ? 39 : 22), 0xFFCAE4F4, false);
+            context.text(font, bannerDetail, bx + 13, y + (bannerHeight > 70 ? 39 : 22), 0xFFCAE4F4, false);
             context.disableScissor();
         }
         if(entryX==-1){entryX=mouseX;entryY=mouseY;}
@@ -771,10 +771,10 @@ public final class CombatScreen extends GlassScreen {
             int y = by + label.y - scroll;
             if (label.wrap) {
                 for (var line : font.split(Component.literal(label.text), bw)) {
-                    context.drawString(font, line, bx, y, label.color, false);
+                    context.text(font, line, bx, y, label.color, false);
                     y += 11;
                 }
-            } else { context.drawString(font, fit(font, label.text, bw), bx, y, label.color, false); }
+            } else { context.text(font, fit(font, label.text, bw), bx, y, label.color, false); }
         }
         if (tab == 4) {
             surface(context, bx, by + 76 - scroll, bw, 70, NAV);
@@ -783,7 +783,7 @@ public final class CombatScreen extends GlassScreen {
                     "训练目标", 1, (System.nanoTime() / 50_000_000L) % 40, 60, false);
         }
         context.disableScissor();
-        super.render(context, mouseX, mouseY, delta);
+        super.extractRenderState(context, mouseX, mouseY, delta);
         int viewport = bottom - by;
         if (contentHeight > viewport) {
             int trackX = bx + (tab==1||tab>=10?listW:bw) + 5;
@@ -794,21 +794,21 @@ public final class CombatScreen extends GlassScreen {
         }
         if (!statusFits && bindingTarget == 0) {
             context.fill(px, py + ph - 22, px + pw, py + ph, NAV);
-            context.drawString(font, status, px + 10, py + ph - 15, statusColor, false);
+            context.text(font, status, px + 10, py + ph - 15, statusColor, false);
         }
         if (bindingTarget != 0) {
             surface(context, px, py, pw, ph, 0xF3091020);
-            context.drawCenteredString(font,
+            context.centeredText(font,
                     switch (bindingTarget) {
                         case 1 -> "设置打开面板的按键";
                         case -2 -> "设置刀皮轮换按键";
                         case 9 -> "设置刀皮检视按键";
                         default -> "设置快捷格 " + (bindingTarget-9) + " 的按键";
                     }, width / 2, height / 2 - 27, CYAN);
-            context.drawCenteredString(font, "按下键盘按键或鼠标按钮", width / 2, height / 2 - 3, TEXT);
-            context.drawCenteredString(font, "Esc 取消", width / 2, height / 2 + 21, MUTED);
+            context.centeredText(font, "按下键盘按键或鼠标按钮", width / 2, height / 2 - 3, TEXT);
+            context.centeredText(font, "Esc 取消", width / 2, height / 2 + 21, MUTED);
             if (statusColor == 0xFFFFB977) {
-                context.drawCenteredString(font, status, width / 2, height / 2 + 42, statusColor);
+                context.centeredText(font, status, width / 2, height / 2 + 42, statusColor);
             }
         }
     }
@@ -862,7 +862,7 @@ public final class CombatScreen extends GlassScreen {
                     int left = x + (w < 80 ? 4 : 11);
                     int ink = chosen ? CYAN : hover ? TEXT : MUTED;
                     icon(context, iconId, left, mid - 4, ink);
-                    context.drawString(font, title, left + (w < 80 ? 14 : 19), mid - 4, ink, false);
+                    context.text(font, title, left + (w < 80 ? 14 : 19), mid - 4, ink, false);
                 }
                 case CLOSE -> {
                     if (hover) surface(context, x, y, w, h, 0xFF693542);
@@ -872,24 +872,24 @@ public final class CombatScreen extends GlassScreen {
                     if (item != null) {
                         if (hover) surface(context, x, y, w, h, TILE);
                         context.fill(x, y + h, x + w, y + h + 1, LINE);
-                        context.renderItem(item, x + 8, mid - 8);
-                        context.drawString(font, title, x + 34, mid - 11, TEXT, false);
-                        context.drawString(font, fit(font, subtitle, w - 74), x + 34, mid + 3, MUTED, false);
+                        context.item(item, x + 8, mid - 8);
+                        context.text(font, title, x + 34, mid - 11, TEXT, false);
+                        context.text(font, fit(font, subtitle, w - 74), x + 34, mid + 3, MUTED, false);
                     } else {
                         surface(context, x, y, w, h, hover ? HOVER : TILE);
-                        context.drawString(font, fit(font, title, w - 40), x + 8, mid - 4, TEXT, false);
+                        context.text(font, fit(font, title, w - 40), x + 8, mid - 4, TEXT, false);
                     }
                     toggleTrack(context, x + w - 30, mid - 5, chosen);
                 }
                 case CARD -> {
                     surface(context, x, y, w, h, bg);
-                    context.renderItem(item, x + 7, mid - 8);
+                    context.item(item, x + 7, mid - 8);
                     boolean tall = h >= 38 && w > 120;
                     int top = tall ? mid - 11 : mid - 4;
-                    context.drawString(font, fit(font, title, w - 45), x + 29, top, config().finishRandom ? TEXT : color, false);
-                    if (w >= 142) context.drawString(font, detail, x + w - 47, top, MUTED, false);
+                    context.text(font, fit(font, title, w - 45), x + 29, top, config().finishRandom ? TEXT : color, false);
+                    if (w >= 142) context.text(font, detail, x + w - 47, top, MUTED, false);
                     if (chosen) icon(context, 10, x + w - 15, top, accent);
-                    if (tall) context.drawString(font, fit(font, subtitle, w - 37), x + 29, mid + 4, MUTED, false);
+                    if (tall) context.text(font, fit(font, subtitle, w - 37), x + 29, mid + 4, MUTED, false);
                 }
                 case KEY -> {
                     int cap = Math.min(w - 16, Math.max(24, font.width(detail) + 14));
@@ -897,8 +897,8 @@ public final class CombatScreen extends GlassScreen {
                     int left = w - cap < font.width(title) + 18 ? x + (w - cap) / 2 : x + w - cap - 6;
                     surface(context, left, mid - 9, cap, 18, NAV);
                     String key = fit(font, detail, cap - 6);
-                    context.drawString(font, key, left + (cap - font.width(key)) / 2, mid - 4, CYAN, false);
-                    if (left - x >= font.width(title) + 12) context.drawString(font, title, x + 8, mid - 4, TEXT, false);
+                    context.text(font, key, left + (cap - font.width(key)) / 2, mid - 4, CYAN, false);
+                    if (left - x >= font.width(title) + 12) context.text(font, title, x + 8, mid - 4, TEXT, false);
                 }
                 default -> {
                     if (kind == Kind.PRIMARY && active) {
@@ -911,7 +911,7 @@ public final class CombatScreen extends GlassScreen {
                     }
                     if (bg != 0) surface(context, x, y, w, h, bg);
                     String value = fit(font, title, w - 10);
-                    context.drawString(font, value, x + (w - font.width(value)) / 2, mid - 4, color, false);
+                    context.text(font, value, x + (w - font.width(value)) / 2, mid - 4, color, false);
                 }
             }
             if (clipped) context.disableScissor();
@@ -947,8 +947,8 @@ public final class CombatScreen extends GlassScreen {
             int left = getX(), right = left + getWidth();
             if (isFocused() || isMouseOver(mouseX, mouseY)) surface(context, left, getY(), getWidth(), getHeight(), TILE);
             int valueX = right - 5 - font.width(display);
-            context.drawString(font, fit(font, label, valueX - left - 10), left + 4, getY() + 4, TEXT, false);
-            context.drawString(font, display, valueX, getY() + 4, CYAN, false);
+            context.text(font, fit(font, label, valueX - left - 10), left + 4, getY() + 4, TEXT, false);
+            context.text(font, display, valueX, getY() + 4, CYAN, false);
             int start = left + 4, end = right - 4, y = getY() + 21;
             int at = start + (int) ((end - start) * value);
             context.fill(start, y, end, y + 2, 0xFF394C60);

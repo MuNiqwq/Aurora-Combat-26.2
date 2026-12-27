@@ -121,11 +121,11 @@ public final class AnnouncementSoundScreen extends GlassScreen {
 
     @Override public void extractRenderState(GuiGraphicsExtractor c, int mouseX, int mouseY, float delta) {
         pane(c, px, py, pw, ph);
-        c.drawString(font, "音效库  /  " + AnnouncementSounds.all().size() + " 个已导入音效", px + 16, py + 16, 0xFFE7ECFA);
-        if (filtered.isEmpty()) { c.drawString(font, "没有匹配的音效，试试其他关键词。", px + 20, py + 155, 0xFFD2E0F3); }
-        c.drawString(font, (page + 1) + " / " + pages() + "  ·  " + filtered.size() + " 个结果",
+        c.text(font, "音效库  /  " + AnnouncementSounds.all().size() + " 个已导入音效", px + 16, py + 16, 0xFFE7ECFA);
+        if (filtered.isEmpty()) { c.text(font, "没有匹配的音效，试试其他关键词。", px + 20, py + 155, 0xFFD2E0F3); }
+        c.text(font, (page + 1) + " / " + pages() + "  ·  " + filtered.size() + " 个结果",
                 px + 150, py + ph - 43, 0xFFD2E0F3);
-        c.drawString(font, font.plainSubstrByWidth(status, pw - 32), px + 16, py + ph - 17, 0xFF8AE7DD);
-        super.render(c, mouseX, mouseY, delta);
+        c.text(font, font.plainSubstrByWidth(status, pw - 32), px + 16, py + ph - 17, 0xFF8AE7DD);
+        super.extractRenderState(c, mouseX, mouseY, delta);
     }
 }

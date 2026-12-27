@@ -80,12 +80,12 @@ public final class AnnouncementPainter {
             case GLITCH -> "目标已抹除 / ERASED";
         };
         boolean nameplate = style.ordinal() >= AnnouncementStyle.CALLSIGN.ordinal();
-        if (nameplate) { c.drawString(font, font.plainSubstrByWidth(AuroraClient.config.announcementCallsign + "  //  AURORA", 150), 59, 5, color(accent, alpha * .8)); }
-        c.drawString(font, font.plainSubstrByWidth(title, 172), 59, nameplate ? 20 : 15, color(accent, alpha));
-        c.drawString(font, font.plainSubstrByWidth("已击杀 · " + victim, 174), 59, nameplate ? 36 : 34, color(0xF2F5FF, alpha));
+        if (nameplate) { c.text(font, font.plainSubstrByWidth(AuroraClient.config.announcementCallsign + "  //  AURORA", 150), 59, 5, color(accent, alpha * .8)); }
+        c.text(font, font.plainSubstrByWidth(title, 172), 59, nameplate ? 20 : 15, color(accent, alpha));
+        c.text(font, font.plainSubstrByWidth("已击杀 · " + victim, 174), 59, nameplate ? 36 : 34, color(0xF2F5FF, alpha));
         if (combo > 1) {
             c.fill(216, 4, 245, 13, color(accent, alpha * .24));
-            c.drawCenteredString(font, "×" + combo, 230, 5, color(accent, alpha));
+            c.centeredText(font, "×" + combo, 230, 5, color(accent, alpha));
         }
         matrix.popMatrix();
     }
@@ -132,7 +132,7 @@ public final class AnnouncementPainter {
         frame(c, 10, 12, 40, 40, 0x101010, a);
         if (a > .35) {
             c.pose().pushMatrix(); c.pose().translate(14, 16); c.pose().scale(2, 2);
-            c.renderItem(new ItemStack(Items.DIAMOND_SWORD), 0, 0); c.pose().popMatrix();
+            c.item(new ItemStack(Items.DIAMOND_SWORD), 0, 0); c.pose().popMatrix();
         }
         c.fill(60, 52, 235, 54, color(0x141414, a)); c.fill(60, 52, 60 + (int) (175 * progress), 54, color(0x79BB49, a));
     }

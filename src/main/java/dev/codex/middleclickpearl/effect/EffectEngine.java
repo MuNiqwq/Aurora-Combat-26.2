@@ -87,7 +87,7 @@ public final class EffectEngine {
     private Animation menu;
     public void menuPreview(Minecraft client,EffectStyle style){
         stopMenu();
-        var camera=client.gameRenderer.getMainCamera();
+        var camera=client.gameRenderer.mainCamera();
         var dir=Vec3.directionFromRotation(camera.xRot(),camera.yRot());
         var at=camera.position().add(dir.scale(6)).add(0,-1.55,0);
         play(client,style,at,.65f,1.8f,null,client.player);

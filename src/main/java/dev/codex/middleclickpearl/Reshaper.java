@@ -68,7 +68,7 @@ final class Reshaper {
                 try(var file=zip.getInputStream(zip.getEntry(ROOT+"textures/melee/"+name+".png"))) {
                     Minecraft.getInstance().getTextureManager().register(tex,new DynamicTexture(()->name,NativeImage.read(file)));
                 }
-                parts.add(new Part(in,RenderTypes.entityCutoutNoCull(tex),mat));
+                parts.add(new Part(in,RenderTypes.entityCutout(tex),mat));
             }
         }
     }

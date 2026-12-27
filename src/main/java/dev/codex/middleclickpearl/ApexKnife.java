@@ -121,7 +121,7 @@ final class ApexKnife {
                 try(var in=z.getInputStream(z.getEntry(ROOT+"textures/item/"+tex+".png"))){
                     Minecraft.getInstance().getTextureManager().register(id,new DynamicTexture(()->tex,NativeImage.read(in)));
                 }
-                layers.put(tex,RenderTypes.entityCutoutNoCull(id));
+                layers.put(tex,RenderTypes.entityCutout(id));
             }
             parts[i]=new Part(mesh(z,names[i]),layers.get(tex));
         }

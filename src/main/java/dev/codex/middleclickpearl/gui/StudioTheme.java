@@ -46,7 +46,7 @@ final class StudioTheme {
         m.pushMatrix();
         m.translate(x, y);
         m.scale(scale, scale);
-        c.drawString(font, value, 0, 0, color, false);
+        c.text(font, value, 0, 0, color, false);
         m.popMatrix();
     }
 
