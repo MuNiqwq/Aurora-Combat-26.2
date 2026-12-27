@@ -307,6 +307,54 @@ jobs:
           if "WindowFocusMixin" not in config["client"]:
               config["client"].append("WindowFocusMixin")
           config_path.write_text(json.dumps(config, ensure_ascii=False, indent=2) + "\n")
+
+          # 26.2 moved world rendering to LevelRenderer.render and passes camera render state.
+          mixin_path = mixin_dir / "RemasterRenderMixin.java"
+          mixin_path.write_text("""\\
+          package dev.codex.middleclickpearl.mixin;
+
+          import com.mojang.blaze3d.buffers.GpuBufferSlice;
+          import com.mojang.blaze3d.resource.GraphicsResourceAllocator;
+          import dev.codex.middleclickpearl.remaster.RemasterRenderer;
+          import net.minecraft.client.DeltaTracker;
+          import net.minecraft.client.renderer.LevelRenderer;
+          import net.minecraft.client.renderer.state.level.CameraRenderState;
+          import org.joml.Matrix4fc;
+          import org.joml.Vector4f;
+          import org.spongepowered.asm.mixin.Mixin;
+          import org.spongepowered.asm.mixin.injection.At;
+          import org.spongepowered.asm.mixin.injection.Inject;
+          import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+          @Mixin(LevelRenderer.class)
+          public abstract class RemasterRenderMixin {
+              @Inject(method = "render", at = @At("TAIL"))
+              private void aurora$remaster(GraphicsResourceAllocator allocator, DeltaTracker ticks, boolean outline,
+                                           CameraRenderState camera, Matrix4fc view, GpuBufferSlice fog,
+                                           Vector4f color, boolean sky, CallbackInfo ci) {
+                  RemasterRenderer.render(camera.pos, view, ticks);
+              }
+
+              @Inject(method = "close", at = @At("TAIL"))
+              private void aurora$closeRemaster(CallbackInfo ci) {
+                  RemasterRenderer.close();
+              }
+          }
+          """.replace("\\n          ", "\\n"))
+
+          renderer_path = root / "src/main/java/dev/codex/middleclickpearl/remaster/RemasterRenderer.java"
+          renderer = renderer_path.read_text()
+          renderer = renderer.replace("import net.minecraft.client.Camera;\\n", "")
+          renderer = renderer.replace(
+              "public static void render(Camera camera, Matrix4f view, DeltaTracker counter)",
+              "public static void render(net.minecraft.world.phys.Vec3 cameraPosition, org.joml.Matrix4fc view, DeltaTracker counter)"
+          )
+          renderer = renderer.replace("camera.position().distanceToSqr(", "cameraPosition.distanceToSqr(")
+          renderer = renderer.replace("actor(f,f.progress(delta),view,camera.position(),1,1,false);",
+                                      "actor(f,f.progress(delta),new Matrix4f(view),cameraPosition,1,1,false);")
+          renderer = renderer.replace("new Mesh(new BufferBuilder(allocator,PrimitiveTopology.TRIANGLES,DefaultVertexFormat.POSITION_TEX_COLOR),view,camera.position());",
+                                      "new Mesh(new BufferBuilder(allocator,PrimitiveTopology.TRIANGLES,DefaultVertexFormat.POSITION_TEX_COLOR),new Matrix4f(view),cameraPosition);")
+          renderer_path.write_text(renderer)
           PY
 
       - name: Commit migrated sources and target configuration
