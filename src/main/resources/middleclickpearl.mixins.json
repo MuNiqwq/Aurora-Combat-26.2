@@ -9,6 +9,7 @@
     "ClientPlayerInteractionManagerInvoker",
     "KeyboardMixin",
     "ClientTickMixin",
+    "WindowFocusMixin",
     "MovementInputMixin",
     "RemasterRenderMixin",
     "AttackTrackingMixin",
