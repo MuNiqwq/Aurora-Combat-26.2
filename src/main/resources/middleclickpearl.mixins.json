@@ -19,7 +19,8 @@
     "PoseStateMixin",
     "CosmeticLivingMixin",
     "CosmeticTickMixin",
-    "AnnouncementHudMixin"
+    "AnnouncementHudMixin",
+    "WindowFocusMixin"
   ],
   "injectors": {
     "defaultRequire": 1

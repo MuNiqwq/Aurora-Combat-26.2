@@ -13,7 +13,7 @@ public abstract class WindowFocusMixin {
     @Inject(method = "onFocus", at = @At("HEAD"))
     private void aurora$stopHoldForFocus(long window, boolean focused, CallbackInfo ci) {
         if (!focused) {
-            InputRouter.cancel(Minecraft.getInstance());
+  InputRouter.cancel(Minecraft.getInstance());
         }
     }
 }
