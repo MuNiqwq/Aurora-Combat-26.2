@@ -264,7 +264,7 @@ jobs:
         run: |
           python3 - <<'PY'
           from pathlib import Path
-          import json, re
+          import json, re, textwrap
 
           root = Path(".")
           meta_path = root / "src/main/resources/fabric.mod.json"
@@ -310,7 +310,7 @@ jobs:
 
           # 26.2 moved world rendering to LevelRenderer.render and passes camera render state.
           mixin_path = mixin_dir / "RemasterRenderMixin.java"
-          mixin_path.write_text("""\\
+          mixin_path.write_text(textwrap.dedent("""\\
           package dev.codex.middleclickpearl.mixin;
 
           import com.mojang.blaze3d.buffers.GpuBufferSlice;
@@ -340,11 +340,11 @@ jobs:
                   RemasterRenderer.close();
               }
           }
-          """.replace("\\n          ", "\\n"))
+          """))
 
           renderer_path = root / "src/main/java/dev/codex/middleclickpearl/remaster/RemasterRenderer.java"
           renderer = renderer_path.read_text()
-          renderer = renderer.replace("import net.minecraft.client.Camera;\\n", "")
+          renderer = renderer.replace("import net.minecraft.client.Camera;\n", "")
           renderer = renderer.replace(
               "public static void render(Camera camera, Matrix4f view, DeltaTracker counter)",
               "public static void render(net.minecraft.world.phys.Vec3 cameraPosition, org.joml.Matrix4fc view, DeltaTracker counter)"
