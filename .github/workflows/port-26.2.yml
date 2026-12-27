@@ -264,7 +264,7 @@ jobs:
         run: |
           python3 - <<'PY'
           from pathlib import Path
-          import json
+          import json, re
 
           root = Path(".")
           meta_path = root / "src/main/resources/fabric.mod.json"
@@ -274,12 +274,12 @@ jobs:
 
           client_path = root / "src/main/java/dev/codex/middleclickpearl/mixin/ClientTickMixin.java"
           client = client_path.read_text()
-          client = client.replace("import dev.codex.middleclickpearl.config.InputRouter;\\n", "")
-          client = re.sub(r'\\n    @Inject\\(method = "setWindowActive".*?\\n    \\}\\n', "\\n", client, flags=re.S)
+          client = client.replace("import dev.codex.middleclickpearl.config.InputRouter;\n", "")
+          client = re.sub(r'\n    @Inject\(method = "setWindowActive".*?\n    \}\n', "\n", client, flags=re.S)
           client_path.write_text(client)
 
           mixin_dir = root / "src/main/java/dev/codex/middleclickpearl/mixin"
-          java = """\\
+          java = """\
           package dev.codex.middleclickpearl.mixin;
 
           import com.mojang.blaze3d.platform.Window;
@@ -300,7 +300,7 @@ jobs:
               }
           }
           """
-          (mixin_dir / "WindowFocusMixin.java").write_text(java.replace("\\n          ", "\\n"))
+          (mixin_dir / "WindowFocusMixin.java").write_text(java.replace("\n          ", "\n"))
 
           config_path = root / "src/main/resources/middleclickpearl.mixins.json"
           config = json.loads(config_path.read_text())
