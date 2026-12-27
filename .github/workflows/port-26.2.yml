@@ -87,6 +87,16 @@ jobs:
                       seen_imports.add(line)
                   cleaned.append(line)
               code = "\n".join(cleaned) + "\n"
+              code = code.replace("net.minecraft.client.rendererer", "net.minecraft.client.renderer")
+              code = code.replace("com.mojang.blaze3d.textures.GpuFormat", "com.mojang.blaze3d.GpuFormat")
+              code = code.replace("com.mojang.blaze3d.vertex.DrawMode", "com.mojang.blaze3d.PrimitiveTopology")
+              code = code.replace("DrawMode.", "PrimitiveTopology.")
+              code = code.replace("new ColorTargetState(java.util.Optional.of(BlendFunction.TRANSLUCENT), ColorTargetState.WRITE_RED | ColorTargetState.WRITE_GREEN | ColorTargetState.WRITE_BLUE | ColorTargetState.WRITE_ALPHA)", "new ColorTargetState(java.util.Optional.of(BlendFunction.TRANSLUCENT), GpuFormat.RGBA8_UNORM, ColorTargetState.WRITE_RED | ColorTargetState.WRITE_GREEN | ColorTargetState.WRITE_BLUE | ColorTargetState.WRITE_ALPHA)")
+              code = code.replace("pass.draw(0,built.drawState().vertexCount())", "pass.draw(0,0,built.drawState().vertexCount(),1)")
+              code = code.replace("super.render(c, x, y, delta)", "super.extractRenderState(c, x, y, delta)")
+              code = code.replace("@Override public void render(GuiGraphicsExtractor", "@Override public void extractRenderState(GuiGraphicsExtractor")
+              code = code.replace("@Override protected void renderWidget(GuiGraphicsExtractor", "@Override protected void extractWidgetRenderState(GuiGraphicsExtractor")
+              code = code.replace("items[trail-8].getName().getString()", "items[trail-8].getName(new net.minecraft.world.item.ItemStack(items[trail-8])).getString()")
               source.write_text(code)
           props = root / "gradle.properties"
           p = props.read_text()
