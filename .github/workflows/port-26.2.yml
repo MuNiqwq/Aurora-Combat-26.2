@@ -41,7 +41,6 @@ jobs:
           for source in (root / "src/main/java").rglob("*.java"):
               code = source.read_text()
               for old, new in {
-                  "net.minecraft.client.gui.GuiGraphics": "net.minecraft.client.gui.GuiGraphicsExtractor",
                   "GuiGraphics": "GuiGraphicsExtractor",
                   "net.minecraft.client.render": "net.minecraft.client.renderer",
                   "net.minecraft.client.texture": "net.minecraft.client.renderer.texture",
