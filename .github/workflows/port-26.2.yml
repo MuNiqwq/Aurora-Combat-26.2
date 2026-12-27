@@ -342,6 +342,12 @@ jobs:
           }
           """))
 
+          # The 26.2 Gui hotbar extraction method was renamed from renderItemHotbar to renderHotbar.
+          announcement_path = mixin_dir / "AnnouncementHudMixin.java"
+          announcement = announcement_path.read_text()
+          announcement = announcement.replace('method = "renderItemHotbar"', 'method = "renderHotbar"')
+          announcement_path.write_text(announcement)
+
           renderer_path = root / "src/main/java/dev/codex/middleclickpearl/remaster/RemasterRenderer.java"
           renderer = renderer_path.read_text()
           renderer = renderer.replace("import net.minecraft.client.Camera;\n", "")
