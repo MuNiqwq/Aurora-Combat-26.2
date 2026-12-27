@@ -25,7 +25,7 @@ public abstract class ClientTickMixin {
         AuroraClient.itemTick=true;
     }
 
-    @Inject(method = "setWindowActive", at = @At("HEAD"))
+    @Inject(method = "onWindowFocusChanged", at = @At("HEAD"))
     private void aurora$stopHoldForFocus(boolean focused, CallbackInfo ci) {
         if (!focused) { InputRouter.cancel((Minecraft) (Object) this); }
     }
