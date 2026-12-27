@@ -4,7 +4,7 @@ import dev.codex.middleclickpearl.AuroraClient;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -19,7 +19,7 @@ public abstract class AnnouncementHudMixin {
     }
 
     @Inject(method = "render", at = @At("TAIL"))
-    private void aurora$announcement(GuiGraphics context, DeltaTracker tickCounter, CallbackInfo ci) {
+    private void aurora$announcement(GuiGraphicsExtractor context, DeltaTracker tickCounter, CallbackInfo ci) {
         var client = Minecraft.getInstance();
         if (client.screen == null && !client.options.hideGui && AuroraClient.config.freeBar.enabled)
             dev.codex.middleclickpearl.gui.FreeBarLayout.draw(client, context, null);

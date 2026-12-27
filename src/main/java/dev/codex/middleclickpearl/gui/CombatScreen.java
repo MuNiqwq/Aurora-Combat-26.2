@@ -15,7 +15,7 @@ import java.util.List;
 import java.util.function.BooleanSupplier;
 import java.util.function.DoubleConsumer;
 import java.util.function.DoubleSupplier;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractSliderButton;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Tooltip;
@@ -289,7 +289,7 @@ public final class CombatScreen extends GlassScreen {
         super.removed();
     }
 
-    private void stage(GuiGraphics c,int mx,int my){
+    private void stage(GuiGraphicsExtractor c,int mx,int my){
         boolean kill=tab==1;
         var choice=config().currentFinish();
         var cfg=currentTrail();
@@ -400,7 +400,7 @@ public final class CombatScreen extends GlassScreen {
 
     private static final String[] HITS={"三道抓痕","交叉斩","冲击环","碎镜","雷脉","星芒","月牙","瞄准锁定","樱花印"};
     private int bedSample=-1,bladeSample=-1;
-    private void detailPanel(GuiGraphics c,int mx,int my){
+    private void detailPanel(GuiGraphicsExtractor c,int mx,int my){
         var cfg=config();
         int id=tab==13?cfg.impactStyle:tab==12?(bladeSample<0?cfg.bladeModel:bladeSample):bedSample<0?Math.max(0,cfg.bedStyle):bedSample;
         if(hoverPreview)for(var child:children())if(child instanceof PanelButton b && b.option>=0 && b.active && b.isMouseOver(mx,my))id=b.option;
@@ -739,7 +739,7 @@ public final class CombatScreen extends GlassScreen {
     @Override public void onClose() { bindingTarget = 0; save(); minecraft.setScreen(parent); }
     @Override public boolean isPauseScreen() { return false; }
 
-    @Override public void render(GuiGraphics context, int mouseX, int mouseY, float delta) {
+    @Override public void render(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
         pane(context, px, py, pw, ph);
         context.fill(px + sidebar - 1, py + 15, px + sidebar, py + ph - 15, LINE);
         int mid = py + header / 2;
@@ -848,7 +848,7 @@ public final class CombatScreen extends GlassScreen {
             return (!clipped || (y >= by - 3 && y < bottom)) && super.isMouseOver(x, y);
         }
 
-        @Override protected void renderWidget(GuiGraphics context, int mouseX, int mouseY, float delta) {
+        @Override protected void renderWidget(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
             if (clipped && (getY() >= bottom || getY() + getHeight() <= by - 3)) { return; }
             if (clipped) { context.enableScissor(bx, by - 3, bx + bw + 1, bottom); }
             boolean chosen = selected.getAsBoolean();
@@ -941,7 +941,7 @@ public final class CombatScreen extends GlassScreen {
         @Override public boolean isMouseOver(double x, double y) {
             return y >= by - 3 && y < bottom && super.isMouseOver(x, y);
         }
-        @Override public void renderWidget(GuiGraphics context, int mouseX, int mouseY, float delta) {
+        @Override public void renderWidget(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
             if (getY() >= bottom || getY() + getHeight() <= by - 3) { return; }
             context.enableScissor(bx, by - 3, bx + bw + 1, bottom);
             int left = getX(), right = left + getWidth();

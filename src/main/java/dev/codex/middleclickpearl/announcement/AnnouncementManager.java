@@ -4,7 +4,7 @@ import static dev.codex.middleclickpearl.config.RandomIntervals.sample;
 import dev.codex.middleclickpearl.AuroraClient;
 import java.util.Random;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
@@ -101,7 +101,7 @@ public final class AnnouncementManager {
 
     public void stopPreview(Minecraft client) { stopSound(client); }
 
-    public void render(Minecraft client, GuiGraphics context, float delta) {
+    public void render(Minecraft client, GuiGraphicsExtractor context, float delta) {
         if (victim == null || (!AuroraClient.config.announcementEnabled && !previewing) || client.options.hideGui
                 || client.screen instanceof dev.codex.middleclickpearl.gui.AnnouncementLayoutScreen) { return; }
         var config = AuroraClient.config;

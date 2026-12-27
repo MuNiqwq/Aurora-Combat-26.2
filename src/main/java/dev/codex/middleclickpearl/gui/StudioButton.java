@@ -3,7 +3,7 @@ package dev.codex.middleclickpearl.gui;
 import static dev.codex.middleclickpearl.gui.StudioTheme.*;
 import java.util.function.BooleanSupplier;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.KeyEvent;
@@ -30,7 +30,7 @@ final class StudioButton extends AbstractWidget {
         return false;
     }
     @Override protected void updateWidgetNarration(NarrationElementOutput builder) { defaultButtonNarrationText(builder); }
-    @Override protected void renderWidget(GuiGraphics context, int mouseX, int mouseY, float delta) {
+    @Override protected void renderWidget(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
         boolean chosen = selected.getAsBoolean(), hover = isMouseOver(mouseX, mouseY) || isFocused();
         surface(context, getX(), getY(), getWidth(), getHeight(), !active ? BASE : isFocused() || chosen ? SELECT : hover ? HOVER : TILE);
         var font = Minecraft.getInstance().font;

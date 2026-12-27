@@ -9,9 +9,9 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.textures.FilterMode;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.rendererer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -32,7 +32,7 @@ public abstract class GlassScreen extends Screen {
     protected GlassScreen(Component title) { super(title); }
     public static void initialize() { }
 
-    @Override public void renderBackground(GuiGraphics c, int mx, int my, float delta) {
+    @Override public void renderBackground(GuiGraphicsExtractor c, int mx, int my, float delta) {
         if (minecraft.level == null) renderPanorama(c, delta);
         var fb = minecraft.getMainRenderTarget();
         int w = fb.width, h = fb.height;
@@ -46,26 +46,26 @@ public abstract class GlassScreen extends Screen {
         minecraft.gui.renderDeferredSubtitles();
     }
 
-    static void drawGlass(GuiGraphics c, int x, int y, int w, int h, int tint) {
+    static void drawGlass(GuiGraphicsExtractor c, int x, int y, int w, int h, int tint) {
         c.submitBlit(GLASS, scene.getColorTextureView(), RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR),
                 x, y, x + w, y + h, 0, 1, 0, 1, tint);
     }
 
-    static void drawBladeSample(GuiGraphics c,int x,int y,int w,int h){
+    static void drawBladeSample(GuiGraphicsExtractor c,int x,int y,int w,int h){
         c.submitBlit(RenderPipelines.GUI_TEXTURED,scene.getColorTextureView(),RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR),
                 x,y,x+w,y+h,0,1,1,0,0xffffffff);
     }
-    static void drawWorldSample(GuiGraphics c,int x,int y,int w,int h,int width,int height){
+    static void drawWorldSample(GuiGraphicsExtractor c,int x,int y,int w,int h,int width,int height){
         float dv=.405f,du=dv*w*height/(width*h);
         c.submitBlit(RenderPipelines.GUI_TEXTURED,scene.getColorTextureView(),RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR),
                 x,y,x+w,y+h,.5f-du,.5f+du,.5f+dv,.5f-dv,0xffffffff);
     }
 
-    static void pane(GuiGraphics c, int x, int y, int w, int h) {
+    static void pane(GuiGraphicsExtractor c, int x, int y, int w, int h) {
         drawGlass(c, x, y, w, h, 0xFF000000 | light);
     }
 
-    static void ribbon(GuiGraphics c, int x, int y, int w, int h) {
+    static void ribbon(GuiGraphicsExtractor c, int x, int y, int w, int h) {
         drawGlass(c, x, y, w, h, 0xFE000000 | light);
     }
 

@@ -4,7 +4,7 @@ import dev.codex.middleclickpearl.inventory.ItemGroup;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -44,7 +44,7 @@ public final class InventoryItemPicker extends GlassScreen {
     @Override public void onClose() { minecraft.setScreen(parent); }
     @Override public boolean isPauseScreen() { return false; }
     @Override public boolean mouseScrolled(double x, double y, double horizontal, double vertical) { page = Math.clamp(page - (int)Math.signum(vertical), 0, pages - 1); rebuild(); return true; }
-    @Override public void render(GuiGraphics c, int mx, int my, float delta) {
+    @Override public void render(GuiGraphicsExtractor c, int mx, int my, float delta) {
         pane(c, x, y, w, h);
         c.drawString(font, "物品库 · 搜索中文名称或英文 ID", x + 16, y + 16, 0xFF8CFFEB);
         c.drawCenteredString(font, (page + 1) + " / " + pages + " · " + choices.size() + " 项", x + w / 2, y + h - 28, 0xFFD2E0F3);

@@ -15,7 +15,7 @@ import java.util.OptionalInt;
 import net.minecraft.client.Camera;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.rendererer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
@@ -163,7 +163,7 @@ public final class RemasterRenderer {
         else if(preview.width!=width || preview.height!=height)preview.resize(width,height);
         RenderSystem.getDevice().createCommandEncoder().clearColorAndDepthTextures(preview.getColorTexture(),0xff081323,preview.getDepthTexture(),1);
     }
-    public static void sample(net.minecraft.client.gui.GuiGraphics ctx,int x,int y,int w,int h,float seconds,
+    public static void sample(net.minecraft.client.gui.GuiGraphicsExtractor ctx,int x,int y,int w,int h,float seconds,
             RemasterStyle style,dev.codex.middleclickpearl.config.CombatConfig.Trail trail,int trailId){
         begin(w,h);
         boolean ribbon=trail!=null;
@@ -197,7 +197,7 @@ public final class RemasterRenderer {
         }
         show(ctx,x,y,w,h);
     }
-    public static void detail(net.minecraft.client.gui.GuiGraphics ctx,int x,int y,int size,float seconds,dev.codex.middleclickpearl.BedEffects.Style bed,int hit){
+    public static void detail(net.minecraft.client.gui.GuiGraphicsExtractor ctx,int x,int y,int size,float seconds,dev.codex.middleclickpearl.BedEffects.Style bed,int hit){
         begin(size,size);
         boolean impact=bed==null;
         Mesh m=new Mesh(new BufferBuilder(allocator,VertexFormat.Mode.TRIANGLES,DefaultVertexFormat.POSITION_TEX_COLOR),
@@ -216,7 +216,7 @@ public final class RemasterRenderer {
         submit(m,MENU[impact?4:5],preview);
         show(ctx,x,y,size,size);
     }
-    private static void show(net.minecraft.client.gui.GuiGraphics ctx,int x,int y,int w,int h){
+    private static void show(net.minecraft.client.gui.GuiGraphicsExtractor ctx,int x,int y,int w,int h){
         ctx.submitBlit(RenderPipelines.GUI_TEXTURED,preview.getColorTextureView(),RenderSystem.getSamplerCache().getClampToEdge(com.mojang.blaze3d.textures.FilterMode.LINEAR),
                 x,y,x+w,y+h,0,1,1,0,0xffffffff);
     }

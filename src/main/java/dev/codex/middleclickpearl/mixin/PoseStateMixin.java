@@ -1,7 +1,7 @@
 package dev.codex.middleclickpearl.mixin;
 
 import dev.codex.middleclickpearl.effect.PoseState;
-import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
+import net.minecraft.client.rendererer.entity.state.LivingEntityRenderState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 

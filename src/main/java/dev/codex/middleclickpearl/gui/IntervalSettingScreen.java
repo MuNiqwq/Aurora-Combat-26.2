@@ -2,7 +2,7 @@ package dev.codex.middleclickpearl.gui;
 
 import dev.codex.middleclickpearl.AuroraClient;
 import java.util.function.BiConsumer;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractSliderButton;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
@@ -71,7 +71,7 @@ public final class IntervalSettingScreen extends GlassScreen {
     @Override public boolean keyPressed(KeyEvent key) { if(key.key()==GLFW.GLFW_KEY_ENTER||key.key()==GLFW.GLFW_KEY_KP_ENTER) { commit(); return true; } return super.keyPressed(key); }
     @Override public void onClose() { minecraft.setScreen(parent); }
     @Override public boolean isPauseScreen() { return false; }
-    @Override public void render(GuiGraphics c,int mx,int my,float delta) {
+    @Override public void render(GuiGraphicsExtractor c,int mx,int my,float delta) {
         int w=Math.min(width-32,420),x=(width-w)/2,y=height/2,half=(w-12)/2;
         int glassWidth = Math.min(width - 8, 452); pane(c, (width - glassWidth) / 2, height / 2 - 104, glassWidth, 216);
         c.drawCenteredString(font,title,width/2,y-82,0xFF8CFFEB);

@@ -1,7 +1,7 @@
 package dev.codex.middleclickpearl.gui;
 
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 final class StudioTheme {
     static final int TEXT = 0xFFF1F6FF, MUTED = 0xFFD2E0F3, CYAN = 0xFF8CFFEB;
@@ -25,7 +25,7 @@ final class StudioTheme {
         {0x003,0x005,0x009,0x011,0x021,0x041,0x085,0x105,0x002}
     };
 
-    static void icon(GuiGraphics c, int id, int x, int y, int color) {
+    static void icon(GuiGraphicsExtractor c, int id, int x, int y, int color) {
         int scale = id == 11 ? 2 : 1;
         for (int row = 0; row < 9; row++) {
             int bits = ICONS[id][row];
@@ -37,11 +37,11 @@ final class StudioTheme {
         }
     }
 
-    static void surface(GuiGraphics c, int x, int y, int w, int h, int color) {
+    static void surface(GuiGraphicsExtractor c, int x, int y, int w, int h, int color) {
         GlassScreen.drawGlass(c, x, y, w, h, (color >>> 24) == 255 ? (color & 0xFFFFFF) | 0xF9000000 : color);
     }
 
-    static void text(GuiGraphics c, Font font, String value, int x, int y, int color, float scale) {
+    static void text(GuiGraphicsExtractor c, Font font, String value, int x, int y, int color, float scale) {
         var m = c.pose();
         m.pushMatrix();
         m.translate(x, y);
@@ -54,7 +54,7 @@ final class StudioTheme {
         return font.width(title) <= max ? title : font.plainSubstrByWidth(title, max - font.width("…")) + "…";
     }
 
-    static void toggleTrack(GuiGraphics c, int x, int y, boolean on) {
+    static void toggleTrack(GuiGraphicsExtractor c, int x, int y, boolean on) {
         surface(c, x, y, 21, 11, on ? CYAN : 0xFF53677E);
         int knob = x + (on ? 12 : 2);
         surface(c, knob, y + 2, 7, 7, on ? 0xFF14394B : TEXT);

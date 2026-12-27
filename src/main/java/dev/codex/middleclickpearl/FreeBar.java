@@ -10,7 +10,7 @@ import net.minecraft.client.input.MouseButtonInfo;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.item.ItemStack;
 
 public final class FreeBar {
@@ -147,7 +147,7 @@ public final class FreeBar {
                 hot = inv.getSelectedSlot();
                 displaced = inv.getItem(hot).copy();
             }
-            c.gameMode.handleInventoryMouseClick(owner.inventoryMenu.containerId, from, hot, ClickType.SWAP, owner);
+            c.gameMode.handleInventoryMouseClick(owner.inventoryMenu.containerId, from, hot, ContainerInput.SWAP, owner);
         }
         if (returning) {
             clearActive();

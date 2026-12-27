@@ -5,7 +5,7 @@ import com.mojang.blaze3d.resource.GraphicsResourceAllocator;
 import dev.codex.middleclickpearl.remaster.RemasterRenderer;
 import net.minecraft.client.Camera;
 import net.minecraft.client.DeltaTracker;
-import net.minecraft.client.renderer.LevelRenderer;
+import net.minecraft.client.rendererer.LevelRenderer;
 import org.joml.Matrix4f;
 import org.joml.Vector4f;
 import org.spongepowered.asm.mixin.Mixin;
