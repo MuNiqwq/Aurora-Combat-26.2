@@ -275,23 +275,12 @@ jobs:
           client_path = root / "src/main/java/dev/codex/middleclickpearl/mixin/ClientTickMixin.java"
           client = client_path.read_text()
           client = client.replace("import dev.codex.middleclickpearl.config.InputRouter;\\n", "")
-          old_focus = '''    @Inject(method = "setWindowActive", at = @At("HEAD"))
-              private void aurora$stopHoldForFocus(boolean focused, CallbackInfo ci) {
-                  if (!focused) { InputRouter.cancel((Minecraft) (Object) this); }
-              }
-
-          '''
-          if old_focus not in client:
-              old_focus = '''    @Inject(method = "setWindowActive", at = @At("HEAD"))
-              private void aurora$stopHoldForFocus(boolean focused, CallbackInfo ci) {
-                  if (!focused) { InputRouter.cancel((Minecraft) (Object) this); }
-              }
-          '''
-          client = client.replace(old_focus, "")
+          client = re.sub(r'\\n    @Inject\\(method = "setWindowActive".*?\\n    \\}\\n', "\\n", client, flags=re.S)
           client_path.write_text(client)
 
           mixin_dir = root / "src/main/java/dev/codex/middleclickpearl/mixin"
-          (mixin_dir / "WindowFocusMixin.java").write_text("""package dev.codex.middleclickpearl.mixin;
+          java = """\\
+          package dev.codex.middleclickpearl.mixin;
 
           import com.mojang.blaze3d.platform.Window;
           import dev.codex.middleclickpearl.config.InputRouter;
@@ -310,7 +299,8 @@ jobs:
                   }
               }
           }
-          """.replace("\\n          ", "\\n"))
+          """
+          (mixin_dir / "WindowFocusMixin.java").write_text(java.replace("\\n          ", "\\n"))
 
           config_path = root / "src/main/resources/middleclickpearl.mixins.json"
           config = json.loads(config_path.read_text())
