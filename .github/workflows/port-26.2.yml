@@ -73,6 +73,9 @@ jobs:
               "file('src/main/resources/aurora.accesswidener')",
               "file('src/main/resources/aurora.classtweaker')",
           )
+          # Minecraft 26.2 uses Mojang's unobfuscated game classes; Loom's modImplementation
+          # configuration is not available in this setup. Keep dependencies on the compile classpath.
+          build = build.replace('modImplementation ', 'implementation ')
           build_path.write_text(build)
 
           wrapper = root / "gradle/wrapper/gradle-wrapper.properties"
