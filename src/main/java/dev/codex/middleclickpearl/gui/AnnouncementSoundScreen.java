@@ -119,7 +119,7 @@ public final class AnnouncementSoundScreen extends GlassScreen {
     @Override public void removed() { super.removed(); AuroraClient.ANNOUNCEMENTS.stopPreview(minecraft); }
     @Override public boolean isPauseScreen() { return false; }
 
-    @Override public void render(GuiGraphicsExtractor c, int mouseX, int mouseY, float delta) {
+    @Override public void extractRenderState(GuiGraphicsExtractor c, int mouseX, int mouseY, float delta) {
         pane(c, px, py, pw, ph);
         c.drawString(font, "音效库  /  " + AnnouncementSounds.all().size() + " 个已导入音效", px + 16, py + 16, 0xFFE7ECFA);
         if (filtered.isEmpty()) { c.drawString(font, "没有匹配的音效，试试其他关键词。", px + 20, py + 155, 0xFFD2E0F3); }

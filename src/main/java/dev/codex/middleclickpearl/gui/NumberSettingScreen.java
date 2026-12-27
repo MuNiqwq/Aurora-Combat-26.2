@@ -36,7 +36,7 @@ public final class NumberSettingScreen extends GlassScreen {
     @Override public boolean keyPressed(KeyEvent key) { if (key.key() == GLFW.GLFW_KEY_ENTER || key.key() == GLFW.GLFW_KEY_KP_ENTER) { commit(); return true; } return super.keyPressed(key); }
     @Override public void onClose() { minecraft.gui.setScreen(parent); }
     @Override public boolean isPauseScreen() { return false; }
-    @Override public void render(GuiGraphicsExtractor c, int mx, int my, float delta) {
+    @Override public void extractRenderState(GuiGraphicsExtractor c, int mx, int my, float delta) {
         int glassWidth = Math.min(width - 8, 452); pane(c, (width - glassWidth) / 2, height / 2 - 104, glassWidth, 216);
         c.drawCenteredString(font, title, width / 2, height / 2 - 60, 0xFF8CFFEB);
         c.drawCenteredString(font, Double.isInfinite(max) ? "输入正整数 · 不设上限 · Esc 取消" : "范围 " + Integer.toString((int)min) + " – " + Integer.toString((int)max) + " · Esc 取消", width / 2, height / 2 - 34, 0xFFD2E0F3);

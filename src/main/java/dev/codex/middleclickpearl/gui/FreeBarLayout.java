@@ -106,7 +106,7 @@ public final class FreeBarLayout extends Screen {
         g.fill(0,0,width,height,0x550A1423);
     }
 
-    @Override public void render(GuiGraphicsExtractor g, int mx, int my, float delta) {
+    @Override public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float delta) {
         int y = my < 42 ? height-23 : 12;
         g.drawCenteredString(font,"左键拖动   ·   滚轮缩放   ·   右键配置   ·   Esc 保存",width/2,y,0xFFE9F7FF);
         draw(minecraft,g,dragging == null ? hit(mx,my) : dragging);

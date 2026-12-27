@@ -308,7 +308,7 @@ public final class CombatScreen extends GlassScreen {
         int x=stageX,w=stageW,area=bottom-by, y=by+25;
         int h=Math.min(w,area-(kill?(minecraft.level!=null&&!config().currentFinish().isShader()?98:74):56));
         var items=dev.codex.middleclickpearl.effect.RodTrail.ITEMS;
-        String title=kill?choice.name():trail<8?dev.codex.middleclickpearl.effect.LightTrail.STYLES[trail]:items[trail-8].getName().getString();
+        String title=kill?choice.name():trail<8?dev.codex.middleclickpearl.effect.LightTrail.STYLES[trail]:items[trail-8].getName(new net.minecraft.world.item.ItemStack(items[trail-8])).getString();
         c.drawString(font,fit(font,title,w),x,by+6,TEXT,false);
         String type=kill?live!=null?"实景":!choice.isShader()?"原版":choice.shader().actor()?"角色终结":"着色器":trail<8?"着色器":"原版";
         if(font.width(title+type)+10<w)c.drawString(font,type,x+w-font.width(type),by+6,CYAN,false);
@@ -739,7 +739,7 @@ public final class CombatScreen extends GlassScreen {
     @Override public void onClose() { bindingTarget = 0; save(); minecraft.gui.setScreen(parent); }
     @Override public boolean isPauseScreen() { return false; }
 
-    @Override public void render(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+    @Override public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
         pane(context, px, py, pw, ph);
         context.fill(px + sidebar - 1, py + 15, px + sidebar, py + ph - 15, LINE);
         int mid = py + header / 2;
@@ -848,7 +848,7 @@ public final class CombatScreen extends GlassScreen {
             return (!clipped || (y >= by - 3 && y < bottom)) && super.isMouseOver(x, y);
         }
 
-        @Override protected void renderWidget(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+        @Override protected void extractWidgetRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
             if (clipped && (getY() >= bottom || getY() + getHeight() <= by - 3)) { return; }
             if (clipped) { context.enableScissor(bx, by - 3, bx + bw + 1, bottom); }
             boolean chosen = selected.getAsBoolean();

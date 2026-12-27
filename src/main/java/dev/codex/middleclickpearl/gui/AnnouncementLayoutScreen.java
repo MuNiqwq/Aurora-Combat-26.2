@@ -64,7 +64,7 @@ public final class AnnouncementLayoutScreen extends GlassScreen {
     @Override public void onClose() { dragging = false; AuroraClient.config.save(); minecraft.gui.setScreen(parent); }
     @Override public boolean isPauseScreen() { return false; }
 
-    @Override public void render(GuiGraphicsExtractor c, int mouseX, int mouseY, float delta) {
+    @Override public void extractRenderState(GuiGraphicsExtractor c, int mouseX, int mouseY, float delta) {
         c.fill(0, 0, width, height, minecraft.level == null ? 0xFB0B1220 : 0x78070E16);
         for (int x = 0; x < width; x += 24) { c.fill(x, 0, x + 1, height, 0x0E9AB3CE); }
         for (int y = 0; y < height; y += 24) { c.fill(0, y, width, y + 1, 0x0E9AB3CE); }
