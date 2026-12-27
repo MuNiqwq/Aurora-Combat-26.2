@@ -16,7 +16,6 @@ import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import dev.codex.middleclickpearl.AuroraClient;
 import java.util.OptionalDouble;
 import java.util.OptionalInt;
-import net.minecraft.client.Camera;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderPipelines;
@@ -54,7 +53,7 @@ public final class RemasterRenderer {
     public static long renderedFrames() { return renderedFrames; }
     public static long renderedVertices() { return renderedVertices; }
     public static void close() { releasePreview(); if (allocator != null) { allocator.close(); allocator = null; } }
-    public static void render(Camera camera, Matrix4f view, DeltaTracker counter) {
+    public static void render(net.minecraft.world.phys.Vec3 cameraPosition, org.joml.Matrix4fc view, DeltaTracker counter) {
         var client = Minecraft.getInstance();
         if (failure != null || client.level == null || client.player == null || (AuroraClient.REMASTERS.activeCount() == 0 && !HitEffects.active() && AuroraClient.BEDS.scene==null && !AuroraClient.EFFECTS.visible())) { return; }
         try {
@@ -63,11 +62,11 @@ public final class RemasterRenderer {
             float delta = counter.getGameTimeDeltaPartialTick(false);
             var fx=AuroraClient.EFFECTS;
             var cfg=AuroraClient.config;
-            for(var f:finishes)if(f.style.actor() && camera.position().distanceToSqr(f.origin)<=cfg.remasterRange*cfg.remasterRange)
-                actor(f,f.progress(delta),view,camera.position(),1,1,false);
+            for(var f:finishes)if(f.style.actor() && cameraPosition.distanceToSqr(f.origin)<=cfg.remasterRange*cfg.remasterRange)
+                actor(f,f.progress(delta),new Matrix4f(view),cameraPosition,1,1,false);
             for(int layer=0;layer<NAMES.length;layer++){
                 if(layer<3 && finishes.isEmpty() || layer==3 && !fx.visible() || layer==4 && !HitEffects.active() || layer==5 && AuroraClient.BEDS.scene==null)continue;
-                Mesh mesh=new Mesh(new BufferBuilder(allocator,PrimitiveTopology.TRIANGLES,DefaultVertexFormat.POSITION_TEX_COLOR),view,camera.position());
+                Mesh mesh=new Mesh(new BufferBuilder(allocator,PrimitiveTopology.TRIANGLES,DefaultVertexFormat.POSITION_TEX_COLOR),new Matrix4f(view),cameraPosition);
                 if(layer==5)BedScene.draw(mesh,delta);
                 else if(layer==4)HitEffects.draw(mesh,delta);
                 else if(layer==3){
