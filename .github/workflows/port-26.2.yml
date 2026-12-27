@@ -50,7 +50,7 @@ jobs:
                   "ClickType.SWAP": "ContainerInput.SWAP",
               }.items():
                   code = code.replace(old, new)
-              code = re.sub(r"(?m)^\s*import\s*;\s*\n", "", code)
+              code = re.sub(r"(?m)^\s*import\s*\n", "", code)
               source.write_text(code)
           props = root / "gradle.properties"
           p = props.read_text()
