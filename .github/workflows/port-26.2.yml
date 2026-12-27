@@ -189,7 +189,7 @@ jobs:
               lines = ct.splitlines()
               if lines:
                   lines[0] = "classTweaker v1 official"
-              lines = [line for line in lines if "drawTexturedQuad" not in line]
+              lines = [line for line in lines if "drawTexturedQuad" not in line and "submitBlit" not in line]
               (aw.parent / "aurora.classtweaker").write_text("\n".join(lines) + "\n")
               aw.unlink()
 
