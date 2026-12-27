@@ -91,7 +91,7 @@ public final class AnnouncementPainter {
     }
 
     private static void frame(GuiGraphicsExtractor c, int x, int y, int w, int h, int rgb, double alpha) {
-        c.renderOutline(x, y, w, h, color(rgb, alpha));
+        c.outline(x, y, w, h, color(rgb, alpha));
     }
 
     private static void stroke(GuiGraphicsExtractor c, int x0, int y0, int x1, int y1, int rgb, double alpha, int thickness) {

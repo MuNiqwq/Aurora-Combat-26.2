@@ -122,7 +122,7 @@ public final class RodTrail {
                 pos=pos.add(flight.handOffset.scale(weight));
             }
             if (marks.size()>=32) engine.remove(marks.removeFirst().display());
-            var display=new ItemDisplay(EntityType.ITEM_DISPLAY,engine.world());
+            var display=new ItemDisplay(net.minecraft.world.entity.EntityTypes.ITEM_DISPLAY,engine.world());
             display.setItemStack(ITEMS[cfg.trailItem].getDefaultInstance());
             display.setItemTransform(ItemDisplayContext.NONE);
             display.setBrightnessOverride(new Brightness(15,15));

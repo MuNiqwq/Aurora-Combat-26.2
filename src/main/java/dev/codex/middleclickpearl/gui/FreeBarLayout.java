@@ -47,7 +47,7 @@ public final class FreeBarLayout extends Screen {
                 m.translate(x+2f,y+2f);
                 m.scale((n-4)/16f,(n-4)/16f);
                 g.item(stack,0,0);
-                if (slot >= 0) g.renderItemDecorations(font,stack,0,0);
+                if (slot >= 0) g.itemDecorations(font,stack,0,0);
                 m.popMatrix();
             } else {
                 String name = cell.item.isEmpty() ? ""+index : ItemGroup.title(cell.item);

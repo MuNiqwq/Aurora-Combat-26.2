@@ -71,7 +71,7 @@ public final class AnnouncementLayoutScreen extends GlassScreen {
         c.fill(width / 2, 42, width / 2 + 1, height - 46, 0x446CE0E3);
         c.centeredText(font, "拖动播报框调整位置 · 滚轮调整大小 · Esc 保存返回", width / 2, 15, 0xFFE7ECFA);
         var b = bounds(); var config = AuroraClient.config;
-        c.renderOutline((int) b.left() - 3, (int) b.top() - 3,
+        c.outline((int) b.left() - 3, (int) b.top() - 3,
                 (int) (AnnouncementPainter.WIDTH * b.scale()) + 6, (int) (AnnouncementPainter.HEIGHT * b.scale()) + 6,
                 dragging || b.contains(mouseX, mouseY) ? 0xFFB5FFF5 : 0x8884C7D7);
         AnnouncementPainter.draw(c, font, config.announcementStyle(), b.centerX(), b.centerY(), b.scale(),

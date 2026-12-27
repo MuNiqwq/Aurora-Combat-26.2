@@ -119,7 +119,7 @@ public final class FreeBar {
         if (c.gui.screen() != window || owner.containerMenu != owner.inventoryMenu
                 || !owner.inventoryMenu.getCarried().isEmpty()) return;
         if (bag >= 0 && !ItemStack.matches(inv.getItem(bag), displaced)) {
-            owner.displayClientMessage(Component.literal("原物品位置已变化，已停止自动放回"), true);
+            Minecraft.getInstance().gui.hud.setOverlayMessage(Component.literal("原物品位置已变化，已停止自动放回"), false);
             clearActive();
             next = null;
             finishWait(c);
@@ -129,7 +129,7 @@ public final class FreeBar {
         int from = returning ? bag : find(inv, next);
         if (from >= 9) {
             if (owner.isCreative() && cfg.showInventory && !returning) {
-                owner.displayClientMessage(Component.literal("创造模式请关闭「显示背包界面」后再交换"), true);
+                Minecraft.getInstance().gui.hud.setOverlayMessage(Component.literal("创造模式请关闭「显示背包界面」后再交换"), false);
                 next = null;
                 finishWait(c);
                 return;
@@ -147,12 +147,12 @@ public final class FreeBar {
                 hot = inv.getSelectedSlot();
                 displaced = inv.getItem(hot).copy();
             }
-            c.gameMode.handleInventoryMouseClick(owner.inventoryMenu.containerId, from, hot, ContainerInput.SWAP, owner);
+            c.gameMode.handleContainerInput(owner.inventoryMenu.containerId, from, hot, ContainerInput.SWAP, owner);
         }
         if (returning) {
             clearActive();
         } else {
-            if (from < 0) owner.displayClientMessage(Component.literal("背包里没有 " + ItemGroup.title(next.item)), true);
+            if (from < 0) Minecraft.getInstance().gui.hud.setOverlayMessage(Component.literal("背包里没有 " + ItemGroup.title(next.item)), false);
             else {
                 if (from < 9) {
                     hot = from;

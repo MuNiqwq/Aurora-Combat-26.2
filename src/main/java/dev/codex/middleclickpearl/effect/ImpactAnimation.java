@@ -65,7 +65,7 @@ final class ImpactAnimation {
     }
 
     private Display.BlockDisplay block(BlockState state, Vec3 position, Vector3f dimensions) {
-        var display = new Display.BlockDisplay(EntityType.BLOCK_DISPLAY, fx.world());
+        var display = new Display.BlockDisplay(net.minecraft.world.entity.EntityTypes.BLOCK_DISPLAY, fx.world());
         display.setBlockState(state); setup(display); spawn(display, position);
         transform(display, dimensions, new Quaternionf()); displays.add(display); return display;
     }
@@ -81,7 +81,7 @@ final class ImpactAnimation {
     }
 
     private Display.ItemDisplay sword(Vec3 position) {
-        var sword = new Display.ItemDisplay(EntityType.ITEM_DISPLAY, fx.world());
+        var sword = new Display.ItemDisplay(net.minecraft.world.entity.EntityTypes.ITEM_DISPLAY, fx.world());
         sword.setItemStack(new ItemStack(Items.NETHERITE_SWORD)); sword.setItemTransform(ItemDisplayContext.NONE);
         setup(sword); spawn(sword, position); displays.add(sword); return sword;
     }
@@ -218,7 +218,7 @@ final class ImpactAnimation {
     private static final class VisualGuardian extends Guardian {
         final LivingEntity target;
         boolean firing;
-        VisualGuardian(ClientLevel world, LivingEntity target) { super(EntityType.GUARDIAN, world); this.target = target; }
+        VisualGuardian(ClientLevel world, LivingEntity target) { super(net.minecraft.world.entity.EntityTypes.GUARDIAN, world); this.target = target; }
         @Override public void tick() { tickCount++; }
         @Override public boolean hasActiveAttackTarget() { return firing; }
         @Override public LivingEntity getActiveAttackTarget() { return firing ? target : null; }
@@ -229,7 +229,7 @@ final class ImpactAnimation {
     }
 
     private static final class VisualAnchor extends ArmorStand {
-        VisualAnchor(ClientLevel world) { super(EntityType.ARMOR_STAND, world); }
+        VisualAnchor(ClientLevel world) { super(net.minecraft.world.entity.EntityTypes.ARMOR_STAND, world); }
         @Override public void tick() { tickCount++; }
         @Override public boolean isPickable() { return false; }
         @Override public boolean isAttackable() { return false; }

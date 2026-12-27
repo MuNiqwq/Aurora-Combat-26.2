@@ -110,14 +110,14 @@ public final class RemasterRenderer {
                 .withLocation(Identifier.fromNamespaceAndPath("middleclickpearl",ui?"pipeline/actor_sample":"pipeline/actor"))
                 .withVertexShader(Identifier.fromNamespaceAndPath("middleclickpearl",ui?"core/sample":"core/remaster"))
                 .withFragmentShader(Identifier.fromNamespaceAndPath("middleclickpearl","core/skin_finish"))
-                .withUniform("Projection",UniformType.UNIFORM_BUFFER).withSampler("Sampler0")
+                .withBindGroupLayout(BindGroupLayout.builder().withUniform("Projection",UniformType.UNIFORM_BUFFER).withSampler("Sampler0").build())
                 .withVertexFormat(DefaultVertexFormat.POSITION_TEX_COLOR,PrimitiveTopology.TRIANGLES)
                 .withDepthStencilState(new DepthStencilState(CompareOp.LESS_THAN_OR_EQUAL, true))
                 .withCull(false).withColorTargetState(new ColorTargetState(java.util.Optional.of(BlendFunction.TRANSLUCENT), GpuFormat.RGBA8_UNORM, ColorTargetState.WRITE_RED | ColorTargetState.WRITE_GREEN | ColorTargetState.WRITE_BLUE | ColorTargetState.WRITE_ALPHA)).build());
     }
     private static void actor(RemasterEngine.Finish f,float t,Matrix4f view,Vec3 camera,float sx,float sy,boolean ui){
         if(t>=.99f)return;
-        var fb=ui?preview:Minecraft.getInstance().getMainRenderTarget();
+        var fb=ui?preview:Minecraft.getInstance().gameRenderer.mainRenderTarget();
         int pass=ui?1:0;
         var m=new Mesh(new BufferBuilder(allocator,PrimitiveTopology.TRIANGLES,DefaultVertexFormat.POSITION_TEX_COLOR),view,camera);
         m.progress=t;m.sx=sx;m.sy=sy;m.texture=f.texture;
@@ -140,7 +140,7 @@ public final class RemasterRenderer {
     private static void submit(Mesh m,RenderPipeline pipeline,com.mojang.blaze3d.pipeline.RenderTarget fb){
         try(var built=m.out.build()){
             if(built==null)return;
-            var vertices=DefaultVertexFormat.POSITION_TEX_COLOR.uploadImmediateVertexBuffer(built.vertexBuffer());
+            var vertices=RenderSystem.getDevice().createBuffer(() -> "Aurora vertices", com.mojang.blaze3d.buffers.GpuBuffer.USAGE_VERTEX, built.vertexBuffer());
             var tex=m.texture==null?null:Minecraft.getInstance().getTextureManager().getTexture(m.texture);
             try(var pass=RenderSystem.getDevice().createCommandEncoder().createRenderPass(()->"Aurora effects",
                     fb.getColorTextureView(),java.util.Optional.empty(),fb.getDepthTextureView(),OptionalDouble.empty())){
@@ -150,7 +150,7 @@ public final class RemasterRenderer {
                     pass.bindTexture("Sampler0",tex.getTextureView(),RenderSystem.getSamplerCache().getClampToEdge(com.mojang.blaze3d.textures.FilterMode.NEAREST));
                 }
                 pass.setVertexBuffer(0,vertices);
-                pass.draw(0,0,built.drawState().vertexCount(),1);
+                pass.draw(0,built.drawState().vertexCount());
             }
             renderedVertices+=built.drawState().vertexCount();
         }

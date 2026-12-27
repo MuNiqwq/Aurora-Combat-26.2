@@ -26,7 +26,7 @@ public final class InventoryItemPicker extends GlassScreen {
     private void rebuild() {
         clearWidgets(); List<Choice> all = new ArrayList<>(); if (none) { all.add(new Choice("", "不指定 / 清除")); }
         for (var group : ItemGroup.values()) { all.add(new Choice(group.key(), "分类 · " + group.title)); }
-        BuiltInRegistries.ITEM.stream().filter(item -> item != Items.AIR).forEach(item -> all.add(new Choice(BuiltInRegistries.ITEM.getKey(item).toString(), item.getName().getString())));
+        BuiltInRegistries.ITEM.stream().filter(item -> item != Items.AIR).forEach(item -> all.add(new Choice(BuiltInRegistries.ITEM.getKey(item).toString(), item.getName(new net.minecraft.world.item.ItemStack(item)).getString())));
         String q = query.toLowerCase(java.util.Locale.ROOT).trim();
         choices = all.stream().filter(c -> (c.title + " " + c.id).toLowerCase(java.util.Locale.ROOT).contains(q)).toList();
         int rows = Math.clamp((h - 124) / 42, 1, 6);

@@ -36,10 +36,10 @@ public final class EffectEngine {
 
     public void projectileSpawned(net.minecraft.world.entity.projectile.Projectile entity) {
         setWorld((ClientLevel)entity.level());
-        if(entity.getType()==EntityType.SNOWBALL)snowLight.track(entity,AuroraClient.config.snowTrail);
-        else if(entity.getType()==EntityType.EGG)eggLight.track(entity,AuroraClient.config.eggTrail);
-        if (entity.getType()==EntityType.SNOWBALL) snowTrail.track(entity,AuroraClient.config.snowTrail);
-        else if (entity.getType()==EntityType.EGG) eggTrail.track(entity,AuroraClient.config.eggTrail);
+        if(entity.getType()==net.minecraft.world.entity.EntityTypes.SNOWBALL)snowLight.track(entity,AuroraClient.config.snowTrail);
+        else if(entity.getType()==net.minecraft.world.entity.EntityTypes.EGG)eggLight.track(entity,AuroraClient.config.eggTrail);
+        if (entity.getType()==net.minecraft.world.entity.EntityTypes.SNOWBALL) snowTrail.track(entity,AuroraClient.config.snowTrail);
+        else if (entity.getType()==net.minecraft.world.entity.EntityTypes.EGG) eggTrail.track(entity,AuroraClient.config.eggTrail);
     }
     private final List<Animation> active = new ArrayList<>();
     private final Map<UUID, Long> hidden = new HashMap<>();
@@ -341,7 +341,7 @@ public final class EffectEngine {
 
     private static final class VisualBlock extends Display.BlockDisplay {
         VisualBlock(ClientLevel world, BlockState state) {
-            super(EntityType.BLOCK_DISPLAY, world);
+            super(net.minecraft.world.entity.EntityTypes.BLOCK_DISPLAY, world);
             setBlockState(state);
             setBrightnessOverride(new Brightness(15, 15));
             setViewRange(1.5f);
@@ -359,7 +359,7 @@ public final class EffectEngine {
     }
 
     private static final class VisualBolt extends LightningBolt {
-        VisualBolt(ClientLevel world) { super(EntityType.LIGHTNING_BOLT, world); setVisualOnly(true); }
+        VisualBolt(ClientLevel world) { super(net.minecraft.world.entity.EntityTypes.LIGHTNING_BOLT, world); setVisualOnly(true); }
         @Override public void tick() { if (++tickCount > 5) { discard(); } }
         @Override public boolean isPickable() { return false; }
     }

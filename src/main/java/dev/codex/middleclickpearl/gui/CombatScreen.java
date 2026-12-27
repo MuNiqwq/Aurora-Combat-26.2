@@ -941,7 +941,7 @@ public final class CombatScreen extends GlassScreen {
         @Override public boolean isMouseOver(double x, double y) {
             return y >= by - 3 && y < bottom && super.isMouseOver(x, y);
         }
-        @Override public void renderWidget(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+        @Override public void extractWidgetRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
             if (getY() >= bottom || getY() + getHeight() <= by - 3) { return; }
             context.enableScissor(bx, by - 3, bx + bw + 1, bottom);
             int left = getX(), right = left + getWidth();

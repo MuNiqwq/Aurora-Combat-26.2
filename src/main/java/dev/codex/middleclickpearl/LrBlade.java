@@ -48,10 +48,10 @@ public final class LrBlade {
                 cfg.bladeModel=id;
                 cfg.save();
             }
-            client.player.displayClientMessage(net.minecraft.network.chat.Component.literal("刀皮  /  "+NAMES[id-3]),true);
+            client.Minecraft.getInstance().gui.hud.setOverlayMessage(net.minecraft.network.chat.Component.literal("刀皮  /  "+NAMES[id-3]), false);
             return;
         }
-        client.player.displayClientMessage(net.minecraft.network.chat.Component.literal("请先在刀皮页勾选轮换刀皮"),true);
+        client.Minecraft.getInstance().gui.hud.setOverlayMessage(net.minecraft.network.chat.Component.literal("请先在刀皮页勾选轮换刀皮"), false);
     }
     private static final LrBlade[] rigs=new LrBlade[IDS.length];
     private static LrBlade current;

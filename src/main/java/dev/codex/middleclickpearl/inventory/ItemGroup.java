@@ -38,7 +38,7 @@ public enum ItemGroup {
         if (selector == null || selector.isEmpty()) { return "不指定"; }
         var group = byKey(selector); if (group != null) { return group.title; }
         var id = net.minecraft.resources.Identifier.tryParse(selector);
-        return id != null && BuiltInRegistries.ITEM.containsKey(id) ? BuiltInRegistries.ITEM.getValue(id).getName().getString() : selector;
+        return id != null && BuiltInRegistries.ITEM.containsKey(id) ? BuiltInRegistries.ITEM.getValue(id).getName(new net.minecraft.world.item.ItemStack(BuiltInRegistries.ITEM.getValue(id))).getString() : selector;
     }
     public boolean ranked() { return this == SWORD || this == PICKAXE || this == AXE || armorSlot() != null; }
     public EquipmentSlot armorSlot() {
