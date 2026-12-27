@@ -353,6 +353,13 @@ jobs:
           announcement = announcement.replace('method = "render"', 'method = "extractRenderState"')
           announcement_path.write_text(announcement)
 
+          # Minecraft 26.2 renamed the first-person hand rendering hooks.
+          blade_path = mixin_dir / "BladeSkinMixin.java"
+          blade = blade_path.read_text()
+          blade = blade.replace('method="renderArmWithItem"', 'method="submitArmWithItem"')
+          blade = blade.replace('method = "renderArmWithItem"', 'method = "submitArmWithItem"')
+          blade_path.write_text(blade)
+
           renderer_path = root / "src/main/java/dev/codex/middleclickpearl/remaster/RemasterRenderer.java"
           renderer = renderer_path.read_text()
           renderer = renderer.replace("import net.minecraft.client.Camera;\n", "")
