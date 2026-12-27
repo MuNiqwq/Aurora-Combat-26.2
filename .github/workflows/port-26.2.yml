@@ -310,7 +310,7 @@ jobs:
 
           # 26.2 moved world rendering to LevelRenderer.render and passes camera render state.
           mixin_path = mixin_dir / "RemasterRenderMixin.java"
-          mixin_path.write_text(textwrap.dedent("""\\
+          mixin_path.write_text(textwrap.dedent("""\
           package dev.codex.middleclickpearl.mixin;
 
           import com.mojang.blaze3d.buffers.GpuBufferSlice;
