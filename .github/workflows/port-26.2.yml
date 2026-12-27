@@ -46,9 +46,9 @@ jobs:
               "fabric_api_version": "0.158.0+26.2",
           }.items():
               p = re.sub(rf"(?m)^{key}=.*$", f"{key}={value}", p)
-          p = re.sub(r"(?m)^yarn_mappings=.*\\n?", "", p)
+          p = re.sub(r"(?m)^yarn_mappings=.*\n?", "", p)
           if not re.search(r"(?m)^fabric_api_version=", p):
-              p += "\\nfabric_api_version=0.158.0+26.2\\n"
+              p += "\nfabric_api_version=0.158.0+26.2\n"
           props.write_text(p)
 
           build_path = root / "build.gradle"
