@@ -111,7 +111,7 @@ public final class RemasterRenderer {
                 .withVertexShader(Identifier.fromNamespaceAndPath("middleclickpearl",ui?"core/sample":"core/remaster"))
                 .withFragmentShader(Identifier.fromNamespaceAndPath("middleclickpearl","core/skin_finish"))
                 .withBindGroupLayout(BindGroupLayout.builder().withUniform("Projection",UniformType.UNIFORM_BUFFER).withSampler("Sampler0").build())
-                .withVertexFormat(DefaultVertexFormat.POSITION_TEX_COLOR,PrimitiveTopology.TRIANGLES)
+                .withVertexBinding(0,DefaultVertexFormat.POSITION_TEX_COLOR).withPrimitiveTopology(PrimitiveTopology.TRIANGLES)
                 .withDepthStencilState(new DepthStencilState(CompareOp.LESS_THAN_OR_EQUAL, true))
                 .withCull(false).withColorTargetState(new ColorTargetState(java.util.Optional.of(BlendFunction.TRANSLUCENT), GpuFormat.RGBA8_UNORM, ColorTargetState.WRITE_RED | ColorTargetState.WRITE_GREEN | ColorTargetState.WRITE_BLUE | ColorTargetState.WRITE_ALPHA)).build());
     }
@@ -149,8 +149,8 @@ public final class RemasterRenderer {
                 if(tex!=null){
                     pass.bindTexture("Sampler0",tex.getTextureView(),RenderSystem.getSamplerCache().getClampToEdge(com.mojang.blaze3d.textures.FilterMode.NEAREST));
                 }
-                pass.setVertexBuffer(0,vertices);
-                pass.draw(0,built.drawState().vertexCount());
+                pass.setVertexBuffer(0,vertices.slice());
+                pass.draw(0,0,built.drawState().vertexCount(),1);
             }
             renderedVertices+=built.drawState().vertexCount();
         }
