@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(Gui.class)
 public abstract class AnnouncementHudMixin {
-    @org.spongepowered.asm.mixin.injection.Redirect(method = "renderItemHotbar", at = @At(value = "INVOKE",
+    @org.spongepowered.asm.mixin.injection.Redirect(method = "renderHotbar", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/entity/player/Inventory;getItem(I)Lnet/minecraft/world/item/ItemStack;"))
     private net.minecraft.world.item.ItemStack aurora$original(net.minecraft.world.entity.player.Inventory inv, int slot) {
         return AuroraClient.BAR.original(inv, slot);
