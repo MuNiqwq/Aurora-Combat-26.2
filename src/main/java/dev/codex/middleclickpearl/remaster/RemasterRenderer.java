@@ -2,13 +2,17 @@ package dev.codex.middleclickpearl.remaster;
 
 import com.mojang.blaze3d.pipeline.BlendFunction;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
-import com.mojang.blaze3d.platform.DepthTestFunction;
+import com.mojang.blaze3d.platform.CompareOp;
 import com.mojang.blaze3d.shaders.UniformType;
+import com.mojang.blaze3d.pipeline.BindGroupLayout;
+import com.mojang.blaze3d.pipeline.ColorTargetState;
+import com.mojang.blaze3d.pipeline.DepthStencilState;
+import com.mojang.blaze3d.textures.GpuFormat;
+import com.mojang.blaze3d.vertex.DrawMode;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.ByteBufferBuilder;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.blaze3d.vertex.VertexFormat;
 import dev.codex.middleclickpearl.AuroraClient;
 import java.util.OptionalDouble;
 import java.util.OptionalInt;
@@ -40,10 +44,10 @@ public final class RemasterRenderer {
                 .withLocation(Identifier.fromNamespaceAndPath("middleclickpearl", (ui?"pipeline/sample_":"pipeline/remaster_") + name))
                 .withVertexShader(Identifier.fromNamespaceAndPath("middleclickpearl", ui?"core/sample":"core/remaster"))
                 .withFragmentShader(Identifier.fromNamespaceAndPath("middleclickpearl", "core/" + name))
-                .withUniform("Projection", UniformType.UNIFORM_BUFFER)
-                .withVertexFormat(DefaultVertexFormat.POSITION_TEX_COLOR, VertexFormat.Mode.TRIANGLES)
-                .withDepthTestFunction(DepthTestFunction.LEQUAL_DEPTH_TEST).withDepthWrite(false)
-                .withCull(false).withBlend(BlendFunction.TRANSLUCENT).build());
+                .withBindGroupLayout(BindGroupLayout.builder().withUniform("Projection", UniformType.UNIFORM_BUFFER).build())
+                .withVertexBinding(0, DefaultVertexFormat.POSITION_TEX_COLOR).withPrimitiveTopology(DrawMode.TRIANGLES)
+                .withDepthStencilState(new DepthStencilState(CompareOp.LESS_THAN_OR_EQUAL, false))
+                .withCull(false).withColorTargetState(new ColorTargetState(java.util.Optional.of(BlendFunction.TRANSLUCENT), ColorTargetState.WRITE_RED | ColorTargetState.WRITE_GREEN | ColorTargetState.WRITE_BLUE | ColorTargetState.WRITE_ALPHA)).build());
     }
     public static void initialize() { /* Register custom pipelines before resource reload. */ }
     public static String failure() { return failure; }
@@ -63,7 +67,7 @@ public final class RemasterRenderer {
                 actor(f,f.progress(delta),view,camera.position(),1,1,false);
             for(int layer=0;layer<NAMES.length;layer++){
                 if(layer<3 && finishes.isEmpty() || layer==3 && !fx.visible() || layer==4 && !HitEffects.active() || layer==5 && AuroraClient.BEDS.scene==null)continue;
-                Mesh mesh=new Mesh(new BufferBuilder(allocator,VertexFormat.Mode.TRIANGLES,DefaultVertexFormat.POSITION_TEX_COLOR),view,camera.position());
+                Mesh mesh=new Mesh(new BufferBuilder(allocator,DrawMode.TRIANGLES,DefaultVertexFormat.POSITION_TEX_COLOR),view,camera.position());
                 if(layer==5)BedScene.draw(mesh,delta);
                 else if(layer==4)HitEffects.draw(mesh,delta);
                 else if(layer==3){
@@ -75,7 +79,7 @@ public final class RemasterRenderer {
                     float near=(float)Math.clamp((mesh.camera.distanceTo(f.origin.add(0,1,0))-.8)/1.4,0,1);
                     finish(mesh,f,layer,f.progress(delta),near);
                 }
-                submit(mesh,WORLD[layer],client.getMainRenderTarget());
+                submit(mesh,WORLD[layer],client.gameRenderer.mainRenderTarget());
             }
             renderedFrames++;
         } catch (RuntimeException | LinkageError error) {
@@ -107,19 +111,19 @@ public final class RemasterRenderer {
                 .withVertexShader(Identifier.fromNamespaceAndPath("middleclickpearl",ui?"core/sample":"core/remaster"))
                 .withFragmentShader(Identifier.fromNamespaceAndPath("middleclickpearl","core/skin_finish"))
                 .withUniform("Projection",UniformType.UNIFORM_BUFFER).withSampler("Sampler0")
-                .withVertexFormat(DefaultVertexFormat.POSITION_TEX_COLOR,VertexFormat.Mode.TRIANGLES)
-                .withDepthTestFunction(DepthTestFunction.LEQUAL_DEPTH_TEST).withDepthWrite(true)
-                .withCull(false).withBlend(BlendFunction.TRANSLUCENT).build());
+                .withVertexFormat(DefaultVertexFormat.POSITION_TEX_COLOR,DrawMode.TRIANGLES)
+                .withDepthStencilState(new DepthStencilState(CompareOp.LESS_THAN_OR_EQUAL, true))
+                .withCull(false).withColorTargetState(new ColorTargetState(java.util.Optional.of(BlendFunction.TRANSLUCENT), ColorTargetState.WRITE_RED | ColorTargetState.WRITE_GREEN | ColorTargetState.WRITE_BLUE | ColorTargetState.WRITE_ALPHA)).build());
     }
     private static void actor(RemasterEngine.Finish f,float t,Matrix4f view,Vec3 camera,float sx,float sy,boolean ui){
         if(t>=.99f)return;
         var fb=ui?preview:Minecraft.getInstance().getMainRenderTarget();
         int pass=ui?1:0;
-        var m=new Mesh(new BufferBuilder(allocator,VertexFormat.Mode.TRIANGLES,DefaultVertexFormat.POSITION_TEX_COLOR),view,camera);
+        var m=new Mesh(new BufferBuilder(allocator,DrawMode.TRIANGLES,DefaultVertexFormat.POSITION_TEX_COLOR),view,camera);
         m.progress=t;m.sx=sx;m.sy=sy;m.texture=f.texture;
         new Fallen(m,f,t).body();
         submit(m,PLAYER[pass],fb);
-        m=new Mesh(new BufferBuilder(allocator,VertexFormat.Mode.TRIANGLES,DefaultVertexFormat.POSITION_TEX_COLOR),view,camera);
+        m=new Mesh(new BufferBuilder(allocator,DrawMode.TRIANGLES,DefaultVertexFormat.POSITION_TEX_COLOR),view,camera);
         m.progress=t;m.sx=sx;m.sy=sy;m.opacity=(float)AuroraClient.config.remasterBrightness;
         var at=m.view(f.origin.x,f.origin.y,f.origin.z);
         float k=f.scale,code=(f.style.ordinal()-RemasterStyle.JUDGMENT.ordinal())/255f;
@@ -139,7 +143,7 @@ public final class RemasterRenderer {
             var vertices=DefaultVertexFormat.POSITION_TEX_COLOR.uploadImmediateVertexBuffer(built.vertexBuffer());
             var tex=m.texture==null?null:Minecraft.getInstance().getTextureManager().getTexture(m.texture);
             try(var pass=RenderSystem.getDevice().createCommandEncoder().createRenderPass(()->"Aurora effects",
-                    fb.getColorTextureView(),OptionalInt.empty(),fb.getDepthTextureView(),OptionalDouble.empty())){
+                    fb.getColorTextureView(),java.util.Optional.empty(),fb.getDepthTextureView(),OptionalDouble.empty())){
                 pass.setPipeline(pipeline);
                 pass.setUniform("Projection",RenderSystem.getProjectionMatrixBuffer());
                 if(tex!=null){
@@ -159,9 +163,9 @@ public final class RemasterRenderer {
     private static void begin(int w,int h){
         if(allocator==null)allocator=new ByteBufferBuilder(128*1024);
         int width=w*2,height=h*2;
-        if(preview==null)preview=new com.mojang.blaze3d.pipeline.TextureTarget("Aurora studio",width,height,true);
+        if(preview==null)preview=new com.mojang.blaze3d.pipeline.TextureTarget("Aurora studio",width,height,true,GpuFormat.RGBA8_UNORM);
         else if(preview.width!=width || preview.height!=height)preview.resize(width,height);
-        RenderSystem.getDevice().createCommandEncoder().clearColorAndDepthTextures(preview.getColorTexture(),0xff081323,preview.getDepthTexture(),1);
+        RenderSystem.getDevice().createCommandEncoder().clearColorAndDepthTextures(preview.getColorTexture(),new org.joml.Vector4f(8f/255f,19f/255f,35f/255f,1f),preview.getDepthTexture(),1);
     }
     public static void sample(net.minecraft.client.gui.GuiGraphicsExtractor ctx,int x,int y,int w,int h,float seconds,
             RemasterStyle style,dev.codex.middleclickpearl.config.CombatConfig.Trail trail,int trailId){
@@ -185,7 +189,7 @@ public final class RemasterRenderer {
         float scale=ribbon?Math.min(1/size,(float)h/w*.85f):Math.min(1,h/(float)w)/size;
         var cam=new Vec3(0,ribbon?0:style.size>0?style.size*.78:1.15,8);
         for(int layer=first;layer<=(first==0?1:first);layer++){
-            Mesh m=new Mesh(new BufferBuilder(allocator,VertexFormat.Mode.TRIANGLES,DefaultVertexFormat.POSITION_TEX_COLOR),new Matrix4f(),cam);
+            Mesh m=new Mesh(new BufferBuilder(allocator,DrawMode.TRIANGLES,DefaultVertexFormat.POSITION_TEX_COLOR),new Matrix4f(),cam);
             m.sx=scale;m.sy=scale*w/h;
             if(ribbon)new Ribbon(m,trail,seconds*20,trailId).preview(seconds%2.5f);
             else {
@@ -200,7 +204,7 @@ public final class RemasterRenderer {
     public static void detail(net.minecraft.client.gui.GuiGraphicsExtractor ctx,int x,int y,int size,float seconds,dev.codex.middleclickpearl.BedEffects.Style bed,int hit){
         begin(size,size);
         boolean impact=bed==null;
-        Mesh m=new Mesh(new BufferBuilder(allocator,VertexFormat.Mode.TRIANGLES,DefaultVertexFormat.POSITION_TEX_COLOR),
+        Mesh m=new Mesh(new BufferBuilder(allocator,DrawMode.TRIANGLES,DefaultVertexFormat.POSITION_TEX_COLOR),
                 new Matrix4f().rotateX(impact?0:.17f),new Vec3(0,impact?0:4.4,8));
         if(impact){
             var cfg=AuroraClient.config;

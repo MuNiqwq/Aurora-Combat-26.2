@@ -21,7 +21,7 @@ public abstract class AnnouncementHudMixin {
     @Inject(method = "render", at = @At("TAIL"))
     private void aurora$announcement(GuiGraphicsExtractor context, DeltaTracker tickCounter, CallbackInfo ci) {
         var client = Minecraft.getInstance();
-        if (client.screen == null && !client.options.hideGui && AuroraClient.config.freeBar.enabled)
+        if (client.gui.screen() == null && !client.gui.hud.isHidden() && AuroraClient.config.freeBar.enabled)
             dev.codex.middleclickpearl.gui.FreeBarLayout.draw(client, context, null);
         AuroraClient.ANNOUNCEMENTS.render(Minecraft.getInstance(), context, tickCounter.getGameTimeDeltaPartialTick(false));
     }

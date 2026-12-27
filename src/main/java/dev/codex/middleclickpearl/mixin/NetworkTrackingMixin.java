@@ -29,7 +29,7 @@ public abstract class NetworkTrackingMixin {
     @Inject(method="handleAddEntity",at=@At("TAIL"))
     private void aurora$trail(net.minecraft.network.protocol.game.ClientboundAddEntityPacket packet,CallbackInfo ci) {
         var type=packet.getType();
-        if (type!=net.minecraft.world.entity.EntityType.EGG && type!=net.minecraft.world.entity.EntityType.SNOWBALL) return;
+        if (type!=net.minecraft.world.entity.EntityTypes.EGG && type!=net.minecraft.world.entity.EntityType.SNOWBALL) return;
         var c=Minecraft.getInstance();
         if (c.level.getEntity(packet.getId()) instanceof net.minecraft.world.entity.projectile.Projectile projectile
                 && projectile.getOwner()==c.player) AuroraClient.EFFECTS.projectileSpawned(projectile);

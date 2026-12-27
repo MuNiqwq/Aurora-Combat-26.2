@@ -18,7 +18,7 @@ public abstract class MenuEntryMixin extends Screen {
     @Inject(method = "init", at = @At("TAIL"))
     private void aurora$menu(CallbackInfo ci) {
         addRenderableWidget(Button.builder(Component.literal("极光工坊"),
-                button -> minecraft.setScreen(new CombatScreen(this)))
+                button -> minecraft.gui.setScreen(new CombatScreen(this)))
                 .bounds(width - 106, 8, 98, 20).build());
     }
 }

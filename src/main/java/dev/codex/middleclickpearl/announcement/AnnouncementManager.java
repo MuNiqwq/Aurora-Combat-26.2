@@ -102,8 +102,8 @@ public final class AnnouncementManager {
     public void stopPreview(Minecraft client) { stopSound(client); }
 
     public void render(Minecraft client, GuiGraphicsExtractor context, float delta) {
-        if (victim == null || (!AuroraClient.config.announcementEnabled && !previewing) || client.options.hideGui
-                || client.screen instanceof dev.codex.middleclickpearl.gui.AnnouncementLayoutScreen) { return; }
+        if (victim == null || (!AuroraClient.config.announcementEnabled && !previewing) || client.gui.hud.isHidden()
+                || client.gui.screen() instanceof dev.codex.middleclickpearl.gui.AnnouncementLayoutScreen) { return; }
         var config = AuroraClient.config;
         AnnouncementPainter.Bounds bounds = AnnouncementPainter.bounds(context.guiWidth(), context.guiHeight(),
                 config.announcementX, config.announcementY, config.announcementScale);

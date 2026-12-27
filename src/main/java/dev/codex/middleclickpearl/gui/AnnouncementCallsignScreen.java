@@ -17,7 +17,7 @@ public final class AnnouncementCallsignScreen extends GlassScreen {
         name.setMaxLength(16); name.setValue(draft); name.setResponder(value -> draft = value); addRenderableWidget(name); setInitialFocus(name);
         addRenderableWidget(new StudioButton(x, y + 33, w, 27, "保存并返回", this::onClose));
     }
-    @Override public void onClose() { AuroraClient.config.announcementCallsign = draft; AuroraClient.config.save(); minecraft.setScreen(parent); }
+    @Override public void onClose() { AuroraClient.config.announcementCallsign = draft; AuroraClient.config.save(); minecraft.gui.setScreen(parent); }
     @Override public boolean isPauseScreen() { return false; }
     @Override public void render(GuiGraphicsExtractor c, int x, int y, float delta) {
         int glassWidth = Math.min(width - 8, 452); pane(c, (width - glassWidth) / 2, height / 2 - 104, glassWidth, 216);

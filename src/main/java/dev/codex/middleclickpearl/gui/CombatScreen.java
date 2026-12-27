@@ -151,7 +151,7 @@ public final class CombatScreen extends GlassScreen {
         pick.kind = Kind.PRIMARY;
         if (minecraft.level != null && minecraft.player != null) {
             button(86, bannerHeight - 27, 58, 20, "预览", () -> {
-                minecraft.setScreen(null);
+                minecraft.gui.setScreen(null);
                 current.preview(minecraft);
             }).setTooltip(Tooltip.create(Component.literal("关闭面板并预览 " + current.title())));
         }
@@ -202,13 +202,13 @@ public final class CombatScreen extends GlassScreen {
         }
         int afterStyles = 155 + ((styles.length + columns - 1) / columns) * 31 + 7 - 36;
         button(0, afterStyles + 36, bw, 29, "动态名号  /  " + config().announcementCallsign,
-                () -> minecraft.setScreen(new AnnouncementCallsignScreen(this)));
+                () -> minecraft.gui.setScreen(new AnnouncementCallsignScreen(this)));
         button(0, afterStyles + 72, bw, 29, "音效库  /  " + AnnouncementSounds.selectedTitle(config().announcementSound, config().selectedAnnouncementSounds().size()),
-                () -> minecraft.setScreen(new AnnouncementSoundScreen(this)));
+                () -> minecraft.gui.setScreen(new AnnouncementSoundScreen(this)));
         int half = (bw - 8) / 2;
-        button(0, afterStyles + 110, half, 29, "拖动调整位置 / 大小", () -> minecraft.setScreen(new AnnouncementLayoutScreen(this)));
+        button(0, afterStyles + 110, half, 29, "拖动调整位置 / 大小", () -> minecraft.gui.setScreen(new AnnouncementLayoutScreen(this)));
         PanelButton preview = button(half + 8, afterStyles + 110, half, 29, minecraft.level == null ? "进入世界后预览动画" : "弹出动画 + 声音预览", () -> {
-            minecraft.setScreen(null); AuroraClient.ANNOUNCEMENTS.preview(minecraft);
+            minecraft.gui.setScreen(null); AuroraClient.ANNOUNCEMENTS.preview(minecraft);
         });
         preview.active = minecraft.level != null && minecraft.player != null;
         slider(afterStyles + 153, "播报独立音量", () -> config().announcementVolume, v -> config().announcementVolume = v, 0, 1, "%");
@@ -546,7 +546,7 @@ public final class CombatScreen extends GlassScreen {
         addRenderableWidget(new ValueSlider(bx,by+y+33-scroll,listW,cfg.shaderTrail?"光带宽度":"物品大小",cfg.trailSize,v->cfg.trailSize=v,.12,.65," 格"));
         addRenderableWidget(new ValueSlider(bx,by+y+66-scroll,listW,cfg.shaderTrail?"纹理间距":"轨迹间距",cfg.trailSpacing,v->cfg.trailSpacing=v,.2,1.2," 格"));
         button(0,y+99,listW,25,"保留时间  "+cfg.trailLife+"–"+cfg.trailLifeMax+" ms",()->
-            minecraft.setScreen(new IntervalSettingScreen(this,"保留时间",cfg.trailLife,cfg.trailLifeMax,200,1250,(a,b)->{cfg.trailLife=a;cfg.trailLifeMax=b;})));
+            minecraft.gui.setScreen(new IntervalSettingScreen(this,"保留时间",cfg.trailLife,cfg.trailLifeMax,200,1250,(a,b)->{cfg.trailLife=a;cfg.trailLifeMax=b;})));
         pinned(bottom-by-22,"重新播放",()->sampleStart=System.nanoTime());
         contentHeight=y+130;
     }
@@ -620,7 +620,7 @@ public final class CombatScreen extends GlassScreen {
         int offset = bar.showInventory ? 0 : 35;
         if (!bar.showInventory) toggle(0,35,bw,"交换期间暂停移动",()->bar.pauseMovement,()->bar.pauseMovement=!bar.pauseMovement);
         timing(35+offset,"交换等待",bar.delay,bar.delayMax,50,2000,(a,b)->{bar.delay=a;bar.delayMax=b;});
-        button(0,69+offset,half,28,"＋ 添加快捷格",()->minecraft.setScreen(new InventoryItemPicker(this,false,id->{
+        button(0,69+offset,half,28,"＋ 添加快捷格",()->minecraft.gui.setScreen(new InventoryItemPicker(this,false,id->{
             var s = new dev.codex.middleclickpearl.config.FreeBarSettings.Cell();
             s.item = id;
             int i = bar.cells.size();
@@ -631,7 +631,7 @@ public final class CombatScreen extends GlassScreen {
             save();
             scroll = Math.max(0, 186 + offset + i*36 - (bottom-by));
         }))).active = bar.cells.size()<27;
-        button(half+6,69+offset,half,28,"编辑布局",()->minecraft.setScreen(new FreeBarLayout(this))).kind = Kind.PRIMARY;
+        button(half+6,69+offset,half,28,"编辑布局",()->minecraft.gui.setScreen(new FreeBarLayout(this))).kind = Kind.PRIMARY;
         label(111+offset,"快捷格   " + bar.cells.size() + " / 27",CYAN);
         if (bar.cells.isEmpty()) paragraph(135+offset,"添加物品后，点击按键进行绑定。编辑布局时可单独拖动每个格子，滚轮调大小。");
         int y = 133+offset;
@@ -639,9 +639,9 @@ public final class CombatScreen extends GlassScreen {
             var s = bar.cells.get(i);
             int target = 10+i, keyW = Math.min(86,bw/4), itemW = bw-keyW-86;
             button(0,y,itemW,28,(i+1)+"  "+dev.codex.middleclickpearl.inventory.ItemGroup.title(s.item),
-                ()->minecraft.setScreen(new InventoryItemPicker(this,false,id->{s.item=id;save();})));
+                ()->minecraft.gui.setScreen(new InventoryItemPicker(this,false,id->{s.item=id;save();})));
             button(itemW+4,y,keyW,28,s.name(),()->bindingTarget=target).kind=Kind.PRIMARY;
-            button(itemW+keyW+8,y,40,28,s.size+" px",()->minecraft.setScreen(
+            button(itemW+keyW+8,y,40,28,s.size+" px",()->minecraft.gui.setScreen(
                 new NumberSettingScreen(this,"格子大小（16–64 px）",s.size,16,64,true,v->s.size=(int)v)));
             button(bw-34,y,34,28,"删除",()->{bar.cells.remove(s);save();rebuild();});
         }
@@ -675,13 +675,13 @@ public final class CombatScreen extends GlassScreen {
         int low=(int)Math.round(value*100);
         int upper=Math.max(low,high);
         button(0,y,bw,27,title+"  /  "+low+"–"+upper+"%",()->
-            minecraft.setScreen(new IntervalSettingScreen(this,title,low,upper,60,max,change,"%")));
+            minecraft.gui.setScreen(new IntervalSettingScreen(this,title,low,upper,60,max,change,"%")));
     }
 
     private void timing(int y,String title,int low,int high,int min,int max,java.util.function.BiConsumer<Integer,Integer> change) {
         int upper=Math.max(low,high);
         button(0,y,bw,27,title+"  /  "+low+"–"+upper+" ms",()->
-            minecraft.setScreen(new IntervalSettingScreen(this,title,low,upper,min,max,change)));
+            minecraft.gui.setScreen(new IntervalSettingScreen(this,title,low,upper,min,max,change)));
     }
 
     private void slider(int y, String title, DoubleSupplier value, DoubleConsumer setter, double min, double max, String unit) {
@@ -736,7 +736,7 @@ public final class CombatScreen extends GlassScreen {
         return super.mouseScrolled(x, y, horizontal, vertical);
     }
 
-    @Override public void onClose() { bindingTarget = 0; save(); minecraft.setScreen(parent); }
+    @Override public void onClose() { bindingTarget = 0; save(); minecraft.gui.setScreen(parent); }
     @Override public boolean isPauseScreen() { return false; }
 
     @Override public void render(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {

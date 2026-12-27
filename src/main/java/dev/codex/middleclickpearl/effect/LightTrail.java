@@ -27,7 +27,7 @@ public final class LightTrail {
             if(client.options.getCameraType().isFirstPerson()){
                 boolean right=player.getMainArm()==net.minecraft.world.entity.HumanoidArm.RIGHT;
                 var stack=player.getMainHandItem();
-                if(!stack.is(entity instanceof FishingHook?Items.FISHING_ROD:entity.getType()==net.minecraft.world.entity.EntityType.EGG?Items.EGG:Items.SNOWBALL))right=!right;
+                if(!stack.is(entity instanceof FishingHook?Items.FISHING_ROD:entity.getType()==net.minecraft.world.entity.EntityTypes.EGG?Items.EGG:Items.SNOWBALL))right=!right;
                 offset=Vec3.directionFromRotation(0,player.getYRot()+(right?90:-90)).scale(.56).add(0,-.32,0);
             }
             lifetime=sample(cfg.trailLife,cfg.trailLifeMax)/50f;

@@ -27,7 +27,7 @@ public final class FreeBar {
     public boolean exchanging() { return bag >= 0 || next != null || returning; }
     public boolean pauseMovement(Minecraft c) {
         var cfg = AuroraClient.config.freeBar;
-        if (!cfg.pauseMovement || cfg.showInventory || c.screen != null || owner == null || owner != c.player) return false;
+        if (!cfg.pauseMovement || cfg.showInventory || c.gui.screen() != null || owner == null || owner != c.player) return false;
         if (returning && bag >= 9) return true;
         return next != null && (exchangeAt > 0 || find(owner.getInventory(), next) >= 9);
     }
@@ -85,7 +85,7 @@ public final class FreeBar {
 
     private void finishWait(Minecraft c) {
         exchangeAt = 0;
-        if (window != null && c.screen == window) window.onClose();
+        if (window != null && c.gui.screen() == window) window.onClose();
         window = null;
     }
 
@@ -107,7 +107,7 @@ public final class FreeBar {
         }
         if (active != null && (inv.getSelectedSlot() != hot || !cfg.enabled || !cfg.cells.contains(active))) returning = true;
         if (!cfg.enabled) next = null;
-        if (window != null && c.screen != window) {
+        if (window != null && c.gui.screen() != window) {
             next = null;
             finishWait(c);
             if (returning) {
@@ -116,7 +116,7 @@ public final class FreeBar {
             }
             return;
         }
-        if (c.screen != window || owner.containerMenu != owner.inventoryMenu
+        if (c.gui.screen() != window || owner.containerMenu != owner.inventoryMenu
                 || !owner.inventoryMenu.getCarried().isEmpty()) return;
         if (bag >= 0 && !ItemStack.matches(inv.getItem(bag), displaced)) {
             owner.displayClientMessage(Component.literal("原物品位置已变化，已停止自动放回"), true);
@@ -138,7 +138,7 @@ public final class FreeBar {
                 exchangeAt = System.nanoTime()/1_000_000 + sample(cfg.delay,cfg.delayMax);
                 if (cfg.showInventory && !owner.isCreative()) {
                     window = new InventoryScreen(owner);
-                    c.setScreen(window);
+                    c.gui.setScreen(window);
                 }
                 return;
             }

@@ -34,7 +34,7 @@ public final class NumberSettingScreen extends GlassScreen {
     private void validate() { if (save != null) { save.active = value() != null; } error = value() == null ? "请输入范围内的" + (integer ? "整数" : "数值") : ""; }
     private void commit() { Double n = value(); if (n == null) { validate(); return; } setter.accept(n); if (AuroraClient.config.save()) { onClose(); } else { error = "保存失败"; } }
     @Override public boolean keyPressed(KeyEvent key) { if (key.key() == GLFW.GLFW_KEY_ENTER || key.key() == GLFW.GLFW_KEY_KP_ENTER) { commit(); return true; } return super.keyPressed(key); }
-    @Override public void onClose() { minecraft.setScreen(parent); }
+    @Override public void onClose() { minecraft.gui.setScreen(parent); }
     @Override public boolean isPauseScreen() { return false; }
     @Override public void render(GuiGraphicsExtractor c, int mx, int my, float delta) {
         int glassWidth = Math.min(width - 8, 452); pane(c, (width - glassWidth) / 2, height / 2 - 104, glassWidth, 216);

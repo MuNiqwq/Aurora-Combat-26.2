@@ -115,7 +115,7 @@ public final class AnnouncementSoundScreen extends GlassScreen {
         }
         return super.mouseScrolled(x, y, horizontal, vertical);
     }
-    @Override public void onClose() { AuroraClient.ANNOUNCEMENTS.stopPreview(minecraft); minecraft.setScreen(parent); }
+    @Override public void onClose() { AuroraClient.ANNOUNCEMENTS.stopPreview(minecraft); minecraft.gui.setScreen(parent); }
     @Override public void removed() { super.removed(); AuroraClient.ANNOUNCEMENTS.stopPreview(minecraft); }
     @Override public boolean isPauseScreen() { return false; }
 

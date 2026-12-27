@@ -33,24 +33,24 @@ public final class InputRouter {
 
     public static boolean press(Minecraft client, int code, boolean mouse) {
         CombatConfig config = AuroraClient.config;
-        if (client.getOverlay() != null || client.screen instanceof CombatScreen) { return false; }
-        boolean menuContext = client.screen == null || client.screen instanceof PauseScreen
-                || client.screen instanceof TitleScreen;
+        if (client.getOverlay() != null || client.gui.screen() instanceof CombatScreen) { return false; }
+        boolean menuContext = client.gui.screen() == null || client.gui.screen() instanceof PauseScreen
+                || client.gui.screen() instanceof TitleScreen;
         if (menuContext && code == config.menuKey && mouse == config.menuMouse) {
-            client.setScreen(new CombatScreen(client.screen));
+            client.gui.setScreen(new CombatScreen(client.gui.screen()));
             return true;
         }
-        if (config.bladeEnabled && code==config.cycleKey && mouse==config.cycleMouse && client.screen==null && quickContext(client)) {
+        if (config.bladeEnabled && code==config.cycleKey && mouse==config.cycleMouse && client.gui.screen()==null && quickContext(client)) {
             dev.codex.middleclickpearl.LrBlade.cycle(client);
             return true;
         }
-        if (config.bladeEnabled && code==config.inspectKey && mouse==config.inspectMouse && client.screen==null
+        if (config.bladeEnabled && code==config.inspectKey && mouse==config.inspectMouse && client.gui.screen()==null
                 && quickContext(client) && client.player.getMainHandItem().is(net.minecraft.tags.ItemTags.SWORDS)
                 && dev.codex.middleclickpearl.LrBlade.available(config.bladeModel)) {
             dev.codex.middleclickpearl.LrBlade.inspect();
             return true;
         }
-        if (client.screen == null && quickContext(client) && AuroraClient.BAR.press(client, code, mouse)) return true;
+        if (client.gui.screen() == null && quickContext(client) && AuroraClient.BAR.press(client, code, mouse)) return true;
         return false;
     }
 

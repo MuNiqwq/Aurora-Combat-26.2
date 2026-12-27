@@ -35,13 +35,13 @@ public final class InventoryItemPicker extends GlassScreen {
         search.setMaxLength(100); search.setValue(query); search.setResponder(v -> { query = v; page = 0; rebuild(); }); addRenderableWidget(search); setInitialFocus(search);
         for (int i = 0; i < rows && page * rows + i < choices.size(); i++) {
             Choice c = choices.get(page * rows + i);
-            addRenderableWidget(new StudioButton(x + 16, y + 78 + i * 42, w - 32, 36, c.title + "  /  " + c.id, () -> { selected.accept(c.id); minecraft.setScreen(parent); }));
+            addRenderableWidget(new StudioButton(x + 16, y + 78 + i * 42, w - 32, 36, c.title + "  /  " + c.id, () -> { selected.accept(c.id); minecraft.gui.setScreen(parent); }));
         }
         addRenderableWidget(new StudioButton(x + 16, y + h - 36, 70, 25, "← 上页", () -> { page = (page + pages - 1) % pages; rebuild(); }));
         addRenderableWidget(new StudioButton(x + 94, y + h - 36, 70, 25, "下页 →", () -> { page = (page + 1) % pages; rebuild(); }));
         addRenderableWidget(new StudioButton(x + w - 86, y + h - 36, 70, 25, "取消", this::onClose));
     }
-    @Override public void onClose() { minecraft.setScreen(parent); }
+    @Override public void onClose() { minecraft.gui.setScreen(parent); }
     @Override public boolean isPauseScreen() { return false; }
     @Override public boolean mouseScrolled(double x, double y, double horizontal, double vertical) { page = Math.clamp(page - (int)Math.signum(vertical), 0, pages - 1); rebuild(); return true; }
     @Override public void render(GuiGraphicsExtractor c, int mx, int my, float delta) {

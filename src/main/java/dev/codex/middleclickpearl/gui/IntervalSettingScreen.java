@@ -69,7 +69,7 @@ public final class IntervalSettingScreen extends GlassScreen {
         if(AuroraClient.config.save()) { onClose(); } else { error="保存失败"; }
     }
     @Override public boolean keyPressed(KeyEvent key) { if(key.key()==GLFW.GLFW_KEY_ENTER||key.key()==GLFW.GLFW_KEY_KP_ENTER) { commit(); return true; } return super.keyPressed(key); }
-    @Override public void onClose() { minecraft.setScreen(parent); }
+    @Override public void onClose() { minecraft.gui.setScreen(parent); }
     @Override public boolean isPauseScreen() { return false; }
     @Override public void render(GuiGraphicsExtractor c,int mx,int my,float delta) {
         int w=Math.min(width-32,420),x=(width-w)/2,y=height/2,half=(w-12)/2;

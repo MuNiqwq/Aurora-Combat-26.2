@@ -102,7 +102,7 @@ public final class FreeBarLayout extends Screen {
         return true;
     }
 
-    @Override public void renderBackground(GuiGraphicsExtractor g, int mx, int my, float delta) {
+    @Override public void extractBackground(GuiGraphicsExtractor g, int mx, int my, float delta) {
         g.fill(0,0,width,height,0x550A1423);
     }
 
@@ -113,5 +113,5 @@ public final class FreeBarLayout extends Screen {
     }
 
     @Override public boolean isPauseScreen() { return false; }
-    @Override public void onClose() { AuroraClient.config.save(); minecraft.setScreen(parent); }
+    @Override public void onClose() { AuroraClient.config.save(); minecraft.gui.setScreen(parent); }
 }
