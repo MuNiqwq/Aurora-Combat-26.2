@@ -18,78 +18,105 @@ jobs:
           distribution: zulu
           java-version: '25'
       - uses: gradle/actions/setup-gradle@v4
+
       - name: Fetch upstream source
         run: git clone --depth 1 https://github.com/chiyu521521/Aurora-Combat.git "$RUNNER_TEMP/upstream"
-      - name: Migrate Yarn sources to Mojang names on 1.21.11
+
+      - name: Migrate Yarn sources and access widener to Mojang names
         working-directory: ${{ runner.temp }}/upstream
         run: |
           chmod +x ./gradlew
           ./gradlew --no-daemon migrateMappings --mappings "net.minecraft:mappings:1.21.11" --overrideInputsIHaveABackup
           ./gradlew --no-daemon migrateClassTweakerMappings --mappings "net.minecraft:mappings:1.21.11" --overrideInputsIHaveABackup
-      - name: Prepare 26.2 project
+
+      - name: Prepare Minecraft 26.2 and Fabric 0.19.5 project
         run: |
           rsync -a --exclude='.git' --exclude='.github' "$RUNNER_TEMP/upstream/" "$GITHUB_WORKSPACE/"
           python3 - <<'PY'
           from pathlib import Path
           import json, re
+
           root = Path(".")
           props = root / "gradle.properties"
           p = props.read_text()
-          values = {
+          for key, value in {
               "minecraft_version": "26.2",
               "loader_version": "0.19.5",
               "loom_version": "1.18.2",
               "fabric_api_version": "0.158.0+26.2",
-          }
-          for k, v in values.items():
-              p = re.sub(rf"(?m)^{k}=.*$", f"{k}={v}", p)
+          }.items():
+              p = re.sub(rf"(?m)^{key}=.*$", f"{key}={value}", p)
+          p = re.sub(r"(?m)^yarn_mappings=.*\n?", "", p)
           props.write_text(p)
-          build = (root / "build.gradle").read_text()
+
+          build_path = root / "build.gradle"
+          build = build_path.read_text()
           build = build.replace("id 'fabric-loom' version", "id 'net.fabricmc.fabric-loom' version")
-          build = re.sub(r"^\\s*mappings\\s+.*\\n", "", build, flags=re.M)
-          build = re.sub(r"include\\(modImplementation\\('net\\.fabricmc\\.fabric-api:fabric-api-base:[^']+'\\)\\)", 'implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"', build)
-          build = re.sub(r"include\\(modImplementation\\('net\\.fabricmc\\.fabric-api:fabric-resource-loader-v1:[^']+'\\)\\)", "", build)
-          build = build.replace('modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"', 'implementation "net.fabricmc:fabric-loader:${project.loader_version}"')
+          build = re.sub(r"(?m)^\s*mappings\s+.*\n", "", build)
+          build = re.sub(
+              r"(?m)^\s*include\(modImplementation\('net\.fabricmc\.fabric-api:fabric-api-base:[^']+'\)\)\s*$",
+              'modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"',
+              build,
+          )
+          build = re.sub(
+              r"(?m)^\s*include\(modImplementation\('net\.fabricmc\.fabric-api:fabric-resource-loader-v1:[^']+'\)\)\s*\n?",
+              "",
+              build,
+          )
+          build = build.replace(
+              "repositories {\n    mavenCentral()\n}",
+              "repositories {\n    maven { url = 'https://maven.fabricmc.net/' }\n    mavenCentral()\n}",
+          )
           build = build.replace("options.release = 21", "options.release = 25")
           build = build.replace("JavaVersion.VERSION_21", "JavaVersion.VERSION_25")
-          build = build.replace("file('src/main/resources/aurora.accesswidener')", "file('src/main/resources/aurora.classtweaker')")
-          build = build.replace("fabric-api:${project.fabric_api_version}", "fabric-api:${project.fabric_api_version}")
-          build = build.replace("fabric-loader:${project.loader_version}", "fabric-loader:${project.loader_version}")
-          (root / "build.gradle").write_text(build)
+          build = build.replace(
+              "file('src/main/resources/aurora.accesswidener')",
+              "file('src/main/resources/aurora.classtweaker')",
+          )
+          build_path.write_text(build)
+
           wrapper = root / "gradle/wrapper/gradle-wrapper.properties"
           w = wrapper.read_text()
           w = re.sub(r"gradle-[0-9.]+-bin.zip", "gradle-9.7.1-bin.zip", w)
-          w = re.sub(r"(?m)^distributionSha256Sum=.*\\n", "", w)
+          w = re.sub(r"(?m)^distributionSha256Sum=.*\n?", "", w)
           wrapper.write_text(w)
+
           aw = root / "src/main/resources/aurora.accesswidener"
           if aw.exists():
-              ct = aw.read_text().replace("accessWidener v2 named", "classTweaker v1 official").replace("accessWidener v2 official", "classTweaker v1 official")
+              ct = aw.read_text()
+              ct = re.sub(r"(?m)^accessWidener v2 (named|official)$", "classTweaker v1 official", ct, count=1)
               (aw.parent / "aurora.classtweaker").write_text(ct)
               aw.unlink()
+
           meta = root / "src/main/resources/fabric.mod.json"
           data = json.loads(meta.read_text())
           data["depends"]["minecraft"] = "26.2"
           data["depends"]["java"] = ">=25"
           data["depends"]["fabricloader"] = ">=0.19.5"
+          data["depends"]["fabric-api"] = ">=0.158.0+26.2"
           data["depends"].pop("fabric-resource-loader-v1", None)
           data["accessWidener"] = "aurora.classtweaker"
-          meta.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\\n")
+          meta.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+
           mix = root / "src/main/resources/middleclickpearl.mixins.json"
           if mix.exists():
               m = json.loads(mix.read_text())
               m["compatibilityLevel"] = "JAVA_25"
-              mix.write_text(json.dumps(m, ensure_ascii=False, indent=2) + "\\n")
+              mix.write_text(json.dumps(m, ensure_ascii=False, indent=2) + "\n")
           PY
-      - name: Commit migrated source and 26.2 build configuration
+
+      - name: Commit migrated sources and target configuration
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Migrate Aurora Combat source toward Minecraft 26.2" || true
+          git commit -m "Migrate Aurora Combat toward Minecraft 26.2" || true
           git push origin "HEAD:${GITHUB_REF_NAME}"
-      - name: Build mod
+
+      - name: Compile and package
         run: ./gradlew --no-daemon clean build
-      - name: Upload build diagnostics and JAR
+
+      - name: Upload JAR and build diagnostics
         if: always()
         uses: actions/upload-artifact@v4
         with:
