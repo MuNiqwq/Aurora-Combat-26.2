@@ -40,11 +40,12 @@ jobs:
           # Normalize leftover mixed Yarn/Mojang package references and 26.x GUI names.
           for source in (root / "src/main/java").rglob("*.java"):
               code = source.read_text()
+              code = code.replace("net.minecraft.client.rendererer", "net.minecraft.client.renderer")
               for old, new in {
                   "GuiGraphics": "GuiGraphicsExtractor",
                   "net.minecraft.client.render": "net.minecraft.client.renderer",
                   "net.minecraft.client.texture": "net.minecraft.client.renderer.texture",
-                  "net.minecraft.client.sound": "net.minecraft.client.resources.sounds",
+                  "net.minecraft.client.sound.": "net.minecraft.client.resources.sounds.",
                   "net.minecraft.util.math.*;": "",
                   "net.minecraft.world.inventory.ClickType": "net.minecraft.world.inventory.ContainerInput",
                   "ClickType.SWAP": "ContainerInput.SWAP",
