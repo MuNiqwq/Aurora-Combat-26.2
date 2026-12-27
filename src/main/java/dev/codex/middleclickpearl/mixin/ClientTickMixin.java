@@ -1,6 +1,7 @@
 package dev.codex.middleclickpearl.mixin;
 
 import dev.codex.middleclickpearl.AuroraClient;
+import dev.codex.middleclickpearl.config.InputRouter;
 import net.minecraft.client.Minecraft;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -22,6 +23,11 @@ public abstract class ClientTickMixin {
     @Inject(method="startAttack",at=@At("HEAD"))
     private void aurora$attacking(org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Boolean> ci) {
         AuroraClient.itemTick=true;
+    }
+
+    @Inject(method = "setWindowActive", at = @At("HEAD"))
+    private void aurora$stopHoldForFocus(boolean focused, CallbackInfo ci) {
+        if (!focused) { InputRouter.cancel((Minecraft) (Object) this); }
     }
 
     @Inject(method = "tick", at = @At("TAIL"))
