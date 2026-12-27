@@ -89,8 +89,10 @@ jobs:
           aw = root / "src/main/resources/aurora.accesswidener"
           if aw.exists():
               ct = aw.read_text()
-              ct = re.sub(r"(?m)^accessWidener v2 (named|official)$", "classTweaker v1 official", ct, count=1)
-              (aw.parent / "aurora.classtweaker").write_text(ct)
+              lines = ct.splitlines()
+              if lines:
+                  lines[0] = "accessWidener v2 official"
+              (aw.parent / "aurora.classtweaker").write_text("\\n".join(lines) + "\\n")
               aw.unlink()
 
           meta = root / "src/main/resources/fabric.mod.json"
