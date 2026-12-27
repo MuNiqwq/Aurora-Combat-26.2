@@ -91,7 +91,7 @@ jobs:
               ct = aw.read_text()
               lines = ct.splitlines()
               if lines:
-                  lines[0] = "accessWidener v2 official"
+                  lines[0] = "classTweaker v1 official"
               (aw.parent / "aurora.classtweaker").write_text("\\n".join(lines) + "\\n")
               aw.unlink()
 
