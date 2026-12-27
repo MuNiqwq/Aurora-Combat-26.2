@@ -37,6 +37,21 @@ jobs:
           import json, re
 
           root = Path(".")
+          # Normalize leftover mixed Yarn/Mojang package references and 26.x GUI names.
+          for source in (root / "src/main/java").rglob("*.java"):
+              code = source.read_text()
+              for old, new in {
+                  "net.minecraft.client.gui.GuiGraphics": "net.minecraft.client.gui.GuiGraphicsExtractor",
+                  "GuiGraphics": "GuiGraphicsExtractor",
+                  "net.minecraft.client.render": "net.minecraft.client.renderer",
+                  "net.minecraft.client.texture": "net.minecraft.client.renderer.texture",
+                  "net.minecraft.client.sound": "net.minecraft.client.resources.sounds",
+                  "net.minecraft.util.math.*;": "",
+                  "net.minecraft.world.inventory.ClickType": "net.minecraft.world.inventory.ContainerInput",
+                  "ClickType.SWAP": "ContainerInput.SWAP",
+              }.items():
+                  code = code.replace(old, new)
+              source.write_text(code)
           props = root / "gradle.properties"
           p = props.read_text()
           for key, value in {
