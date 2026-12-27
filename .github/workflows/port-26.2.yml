@@ -53,6 +53,7 @@ jobs:
           build = build_path.read_text()
           build = build.replace("id 'fabric-loom' version", "id 'net.fabricmc.fabric-loom' version")
           build = re.sub(r"(?m)^\s*mappings\s+.*\n", "", build)
+          build = build.replace('minecraft "com.mojang:minecraft:\${project.minecraft_version}"', 'minecraft "com.mojang:minecraft:\${project.minecraft_version}"\n    mappings loom.officialMojangMappings()')
           build = re.sub(
               r"(?m)^\s*include\(modImplementation\('net\.fabricmc\.fabric-api:fabric-api-base:[^']+'\)\)\s*$",
               'modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"',
